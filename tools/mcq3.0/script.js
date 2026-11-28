@@ -472,7 +472,7 @@
   }
 
   // ==================== DATA LOADING ====================
-  const DATA_FILES = ['mcq.json', 'data_privacy_security_mcq.json'];
+  const DATA_FILES = ['data_privacy_security_mcq.json'];
 
   async function loadQuizData() {
     el.subjectsError.hidden = true;
