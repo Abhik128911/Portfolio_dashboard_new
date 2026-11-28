@@ -1,0 +1,2794 @@
+{
+  "Information Security and Privacy": [
+    {
+      "question": "Define microdata disclosure.",
+      "options": [
+        "The process of collecting and storing personal data.",
+        "The release of aggregated data summaries to the public.",
+        "The release of individual-level data that may lead to the identification of specific individuals.",
+        "The process of anonymizing data before analysis."
+      ],
+      "answer": "The release of individual-level data that may lead to the identification of specific individuals."
+    },
+    {
+      "question": "Identify the primary factor that increases disclosure risk in microdata.",
+      "options": [
+        "High levels of data anonymization",
+        "Large sample sizes",
+        "The presence of unique or rare combinations of attributes",
+        "The use of public datasets"
+      ],
+      "answer": "The presence of unique or rare combinations of attributes"
+    },
+    {
+      "question": "Identify the perturbative microdata masking technique that involves altering original data values.",
+      "options": [
+        "Data suppression",
+        "Data swapping",
+        "Generalization",
+        "Noise addition"
+      ],
+      "answer": "Noise addition"
+    },
+    {
+      "question": "Identify the primary goal of using data swapping in microdata masking.",
+      "options": [
+        "To remove all identifiers from the dataset",
+        "To preserve exact data values while maintaining privacy",
+        "To aggregate data into broader categories",
+        "To exchange data values between records to protect confidentiality"
+      ],
+      "answer": "To exchange data values between records to protect confidentiality"
+    },
+    {
+      "question": "Select the key challenge associated with applying strong microdata masking techniques.",
+      "options": [
+        "Balancing privacy protection with maintaining data utility",
+        "Maintaining the original structure of the dataset",
+        "Completely eliminating disclosure risk",
+        "Reducing the computational complexity of data analysis"
+      ],
+      "answer": "Balancing privacy protection with maintaining data utility"
+    },
+    {
+      "question": "Identify the type of vulnerability occurs when a system allows users to perform actions beyond their intended permissions due to incorrect configuration",
+      "options": [
+        "Misconfiguration",
+        "Denial of Service (DoS)",
+        "Phishing",
+        "Spoofing"
+      ],
+      "answer": "Misconfiguration"
+    },
+    {
+      "question": "Select the security device which is commonly used to monitor and control incoming and outgoing network traffic based on predetermined security rules",
+      "options": [
+        "Intrusion Detection System (IDS)",
+        "Firewall",
+        "Antivirus software",
+        "Encryption algorithm"
+      ],
+      "answer": "Firewall"
+    },
+    {
+      "question": "Choose the primary purpose of a Virtual Private Network (VPN)",
+      "options": [
+        "To prevent unauthorized access to the local network",
+        "To detect and respond to network intrusions",
+        "To encrypt data transmitted over the network and ensure secure communication",
+        "To manage user access to network resources"
+      ],
+      "answer": "To encrypt data transmitted over the network and ensure secure communication"
+    },
+    {
+      "question": "Identify type of attack that is mitigated by using HTTPS instead of HTTP:",
+      "options": [
+        "Cross-site scripting (XSS)",
+        "SQL injection",
+        "Man-in-the-middle attack",
+        "Denial of Service (DoS)"
+      ],
+      "answer": "Man-in-the-middle attack"
+    },
+    {
+      "question": "Identify the security practice that helpsin preventing the attackers from injecting malicious scripts into web pages viewed by other users",
+      "options": [
+        "Content Security Policy (CSP)",
+        "Cross-Site Request Forgery (CSRF) token",
+        "Regular expression validation",
+        "Secure Socket Layer (SSL)"
+      ],
+      "answer": "Content Security Policy (CSP)"
+    },
+    {
+      "question": "Select the challenge that involves ensuring systems remain operational despite disruptions:",
+      "options": [
+        "Availability",
+        "Authentication",
+        "Integrity",
+        "Confidentiality"
+      ],
+      "answer": "Availability"
+    },
+    {
+      "question": "Choose the attack type that involves intercepting and altering communication between parties",
+      "options": [
+        "Phishing",
+        "Man-in-the-Middle",
+        "Denial of Service",
+        "SQL Injection"
+      ],
+      "answer": "Man-in-the-Middle"
+    },
+    {
+      "question": "Identify the service that ensures data is not altered during transmission:",
+      "options": [
+        "Authorization",
+        "Authentication",
+        "Encryption",
+        "Backup"
+      ],
+      "answer": "Encryption"
+    },
+    {
+      "question": "Choose the policy defining procedures for managing security incidents:",
+      "options": [
+        "Security Awareness Policy",
+        "Disaster Recovery Policy",
+        "Access Control Policy",
+        "Incident Response Policy"
+      ],
+      "answer": "Incident Response Policy"
+    },
+    {
+      "question": "Choose the cryptographic algorithm that uses a pair of keys, one for encryption and one for decryption:",
+      "options": [
+        "Symmetric Key Algorithm",
+        "Asymmetric Key Algorithm",
+        "Hash Function",
+        "Digital Signature"
+      ],
+      "answer": "Asymmetric Key Algorithm"
+    },
+    {
+      "question": "Select the primary goal of privacy-preserving methods in data anonymization.",
+      "options": [
+        "To enhance data accuracy",
+        "To reduce data size",
+        "To protect sensitive information while retaining data utility",
+        "To increase the speed of data processing"
+      ],
+      "answer": "To protect sensitive information while retaining data utility"
+    },
+    {
+      "question": "Identify the correct approach to classify data in a multidimensional dataset for anonymization purposes.",
+      "options": [
+        "By randomly assigning labels",
+        "By grouping similar records into categories",
+        "By sorting data in alphabetical order",
+        "By aggregating all numerical data"
+      ],
+      "answer": "By grouping similar records into categories"
+    },
+    {
+      "question": "Choose the technique that is used in group-based anonymization.",
+      "options": [
+        "Assigning unique identifiers to each individual record",
+        "Creating clusters of records with similar attributes and generalizing the values within each group",
+        "Encrypting the entire dataset",
+        "Randomly removing certain records from the dataset"
+      ],
+      "answer": "Creating clusters of records with similar attributes and generalizing the values within each group"
+    },
+    {
+      "question": "Select the correct definition of k-anonymity in the context of data anonymization.",
+      "options": [
+        "Each record in the dataset is indistinguishable from at least k-1 other records.",
+        "Each record in the dataset is linked to exactly k attributes.",
+        "The dataset is divided into k different categories.",
+        "The dataset contains k unique identifiers."
+      ],
+      "answer": "Each record in the dataset is indistinguishable from at least k-1 other records."
+    },
+    {
+      "question": "Identify the main purpose of l-diversity in data anonymization.",
+      "options": [
+        "To ensure that sensitive attributes in a dataset have at least l different values within each group.",
+        "To limit the number of attributes in a dataset to l.",
+        "To classify data into l distinct categories.",
+        "To reduce the dimensionality of the dataset."
+      ],
+      "answer": "To ensure that sensitive attributes in a dataset have at least l different values within each group."
+    },
+    {
+      "question": "Select the primary function of a monitoring system in network security:",
+      "options": [
+        "Encrypt sensitive data",
+        "Detect and alert on anomalies and security breaches",
+        "Create user accounts",
+        "Install security patches"
+      ],
+      "answer": "Detect and alert on anomalies and security breaches"
+    },
+    {
+      "question": "Choose the most appropriate automated tool to assess the vulnerability of a web application:",
+      "options": [
+        "Network Packet Analyzer",
+        "Web Vulnerability Scanner",
+        "Log Management Tool",
+        "Disk Encryption Software"
+      ],
+      "answer": "Web Vulnerability Scanner"
+    },
+    {
+      "question": "Identify the best practice for backing up configurations of security devices:",
+      "options": [
+        "Backup the configurations manually once a year",
+        "Use automated backup tools and schedule regular backups",
+        "Store backups on the security device itself",
+        "Backup configurations only after a system failure"
+      ],
+      "answer": "Use automated backup tools and schedule regular backups"
+    },
+    {
+      "question": "Select the key metric to monitor for performance analysis of a web server:",
+      "options": [
+        "Disk space usage",
+        "CPU utilization",
+        "Number of user accounts",
+        "Email volume"
+      ],
+      "answer": "CPU utilization"
+    },
+    {
+      "question": "Choose the first step in performing a root cause analysis for a recurring system issue:",
+      "options": [
+        "Implement a temporary fix",
+        "Document the issue in detail",
+        "Identify and gather relevant data",
+        "Notify stakeholders of the issue"
+      ],
+      "answer": "Identify and gather relevant data"
+    },
+    {
+      "question": "Identify the type of control used to prevent unauthorized access to a server:",
+      "options": [
+        "Detective Control",
+        "Preventive Control",
+        "Corrective Control",
+        "Compensating Control"
+      ],
+      "answer": "Preventive Control"
+    },
+    {
+      "question": "Select the tool that can automate the process of assessing the security posture of a network:",
+      "options": [
+        "Antivirus Software",
+        "Network Intrusion Detection System",
+        "Security Information and Event Management (SIEM)",
+        "Penetration Testing Framework"
+      ],
+      "answer": "Penetration Testing Framework"
+    },
+    {
+      "question": "Choose the optimal storage solution for off-site backups of security device configurations:",
+      "options": [
+        "Local hard drives",
+        "Cloud storage services",
+        "Network-attached storage (NAS)",
+        "External USB drives"
+      ],
+      "answer": "Cloud storage services"
+    },
+    {
+      "question": "Identify the tool used to analyze real-time performance data from network devices:",
+      "options": [
+        "Network Traffic Analyzer",
+        "Firewall",
+        "Antivirus Scanner",
+        "Data Backup Tool"
+      ],
+      "answer": "Network Traffic Analyzer"
+    },
+    {
+      "question": "Choose the most effective method to confirm the root cause of a recurring network outage:",
+      "options": [
+        "Reboot the network devices",
+        "Consult with a network engineer",
+        "Review logs and historical data",
+        "Increase network bandwidth"
+      ],
+      "answer": "Review logs and historical data"
+    },
+    {
+      "question": "Identify one of the main limitations of k-anonymity as a data anonymization technique.",
+      "options": [
+        "It does not protect against attribute disclosure.",
+        "It requires the dataset to be encrypted.",
+        "It increases the risk of re-identification.",
+        "It is difficult to implement on small datasets."
+      ],
+      "answer": "It does not protect against attribute disclosure."
+    },
+    {
+      "question": "Identify the impact of t-closeness on data utility in anonymized datasets.",
+      "options": [
+        "It maximizes data utility by preserving the original data distribution.",
+        "It significantly reduces data utility by generalizing all attributes.",
+        "It has no impact on data utility.",
+        "It improves data utility by minimizing information loss."
+      ],
+      "answer": "It maximizes data utility by preserving the original data distribution."
+    },
+    {
+      "question": "Choose the correct statement related to k-anonymity, l-diversity, and t-closeness.",
+      "options": [
+        "t-Closeness provides the strongest privacy protection but may reduce data utility more than k-anonymity and l-diversity.",
+        "k-Anonymity always provides better data utility than l-diversity.",
+        "l-Diversity and t-closeness are only applicable to numeric datasets.",
+        "k-Anonymity protects against all types of re-identification risks."
+      ],
+      "answer": "t-Closeness provides the strongest privacy protection but may reduce data utility more than k-anonymity and l-diversity."
+    },
+    {
+      "question": "Select the most common method used for Privacy Preserving Graph Data.",
+      "options": [
+        "k-anonymity",
+        "l-diversity",
+        "Differential Privacy",
+        "t-closeness"
+      ],
+      "answer": "Differential Privacy"
+    },
+    {
+      "question": "Identify the key challenge in Privacy Preserving Time Series Data",
+      "options": [
+        "Noise addition",
+        "Data aggregation",
+        "Temporal correlation",
+        "Data minimization"
+      ],
+      "answer": "Temporal correlation"
+    },
+    {
+      "question": "Select the primary goal of information security.",
+      "options": [
+        "Confidentiality",
+        "Integrity",
+        "Availability",
+        "All of the these"
+      ],
+      "answer": "All of the these"
+    },
+    {
+      "question": "Identify the strongest encryption algorithm.",
+      "options": [
+        "DES",
+        "RSA",
+        "AES",
+        "MD5"
+      ],
+      "answer": "AES"
+    },
+    {
+      "question": "Choose the component that a firewall controls.",
+      "options": [
+        "Traffic",
+        "Permissions",
+        "Time",
+        "User accounts"
+      ],
+      "answer": "Traffic"
+    },
+    {
+      "question": "Select the correct example of a social engineering attack.",
+      "options": [
+        "Phishing",
+        "SQL Injection",
+        "Denial of Service",
+        "Man-in-the-Middle"
+      ],
+      "answer": "Phishing"
+    },
+    {
+      "question": "Identify a key benefit of multi-factor authentication (MFA).",
+      "options": [
+        "Speed",
+        "User convenience",
+        "Increased security",
+        "Low cost"
+      ],
+      "answer": "Increased security"
+    },
+    {
+      "question": "Choose the best technique for preventing brute force attacks.",
+      "options": [
+        "Strong passwords",
+        "Encryption",
+        "Access control lists",
+        "Two-factor authentication"
+      ],
+      "answer": "Two-factor authentication"
+    },
+    {
+      "question": "Select the primary function of cryptography.",
+      "options": [
+        "Data compression",
+        "Data integrity",
+        "Data confidentiality",
+        "Data redundancy"
+      ],
+      "answer": "Data confidentiality"
+    },
+    {
+      "question": "Identify the role of a digital certificate.",
+      "options": [
+        "Identity proof",
+        "Password storage",
+        "Encrypt data",
+        "Encrypt files"
+      ],
+      "answer": "Identity proof"
+    },
+    {
+      "question": "Choose the most common form of access control.",
+      "options": [
+        "Discretionary Access Control (DAC)",
+        "Role-Based Access Control (RBAC)",
+        "Mandatory Access Control (MAC)",
+        "Attribute-Based Access Control (ABAC)"
+      ],
+      "answer": "Role-Based Access Control (RBAC)"
+    },
+    {
+      "question": "Select a valid example of ethical hacking.",
+      "options": [
+        "Hacking into any system",
+        "Penetration testing with permission",
+        "Cracking passwords",
+        "Writing malware"
+      ],
+      "answer": "Penetration testing with permission"
+    },
+    {
+      "question": "Identify a method used to deceive a system user.",
+      "options": [
+        "Social engineering",
+        "Data encryption",
+        "Firewalls",
+        "Intrusion detection"
+      ],
+      "answer": "Social engineering"
+    },
+    {
+      "question": "Choose the most effective access control mechanism.",
+      "options": [
+        "Passwords",
+        "Biometrics",
+        "Token-based authentication",
+        "Physical locks"
+      ],
+      "answer": "Biometrics"
+    },
+    {
+      "question": "Select the primary function of a firewall.",
+      "options": [
+        "Blocking traffic",
+        "Allowing all traffic",
+        "Logging activities",
+        "Virus scanning"
+      ],
+      "answer": "Blocking traffic"
+    },
+    {
+      "question": "Identify the most secure type of cryptographic key.",
+      "options": [
+        "Public key",
+        "Private key",
+        "Symmetric key",
+        "Asymmetric key"
+      ],
+      "answer": "Private key"
+    },
+    {
+      "question": "Select the primary purpose of encryption.",
+      "options": [
+        "Data transformation",
+        "Data hiding",
+        "Data confidentiality",
+        "Data transmission"
+      ],
+      "answer": "Data confidentiality"
+    },
+    {
+      "question": "Identify an example of a cryptographic hash function.",
+      "options": [
+        "RSA",
+        "SHA-256",
+        "AES",
+        "DES"
+      ],
+      "answer": "SHA-256"
+    },
+    {
+      "question": "Choose the correct definition of Identity and Access Management (IdAM).",
+      "options": [
+        "Managing user identity and access to resources",
+        "Managing physical locks",
+        "Protecting encryption keys",
+        "Creating user passwords"
+      ],
+      "answer": "Managing user identity and access to resources"
+    },
+    {
+      "question": "Select the most common type of cyber attack.",
+      "options": [
+        "Man-in-the-middle",
+        "Phishing",
+        "Denial of Service (DoS)",
+        "SQL Injection"
+      ],
+      "answer": "Phishing"
+    },
+    {
+      "question": "Identify a method to ensure data integrity.",
+      "options": [
+        "Encryption",
+        "Firewalls",
+        "Hashing",
+        "Passwords"
+      ],
+      "answer": "Hashing"
+    },
+    {
+      "question": "Choose the most effective method for network segmentation.",
+      "options": [
+        "Physical separation",
+        "Firewalls",
+        "VLANs",
+        "Encryption"
+      ],
+      "answer": "VLANs"
+    },
+    {
+      "question": "Select the core principle of access control.",
+      "options": [
+        "Deny by default",
+        "Allow all access",
+        "Encrypt all data",
+        "Backup all files"
+      ],
+      "answer": "Deny by default"
+    },
+    {
+      "question": "Identify the most effective measure to prevent unauthorized access.",
+      "options": [
+        "Logging",
+        "User authentication",
+        "Encryption",
+        "Firewall rules"
+      ],
+      "answer": "User authentication"
+    },
+    {
+      "question": "Choose the protocol used for secure web communication.",
+      "options": [
+        "HTTP",
+        "FTP",
+        "SSH",
+        "HTTPS"
+      ],
+      "answer": "HTTPS"
+    },
+    {
+      "question": "Select the attack that aims to exhaust system resources.",
+      "options": [
+        "Denial of Service (DoS)",
+        "Cross-Site Scripting (XSS)",
+        "Phishing",
+        "SQL Injection"
+      ],
+      "answer": "Denial of Service (DoS)"
+    },
+    {
+      "question": "Select the most common type of system vulnerability.",
+      "options": [
+        "Software bugs",
+        "Strong passwords",
+        "Encryption keys",
+        "Patching"
+      ],
+      "answer": "Software bugs"
+    },
+    {
+      "question": "Identify the primary purpose of a firewall in network security.",
+      "options": [
+        "Blocking unauthorized access",
+        "Encrypting data",
+        "Managing user identities",
+        "Providing cloud storage"
+      ],
+      "answer": "Blocking unauthorized access"
+    },
+    {
+      "question": "Choose the most effective tool for detecting network intrusions.",
+      "options": [
+        "Firewalls",
+        "Intrusion Detection Systems (IDS)",
+        "Anti-virus software",
+        "VPNs"
+      ],
+      "answer": "Intrusion Detection Systems (IDS)"
+    },
+    {
+      "question": "Select the key element of web security.",
+      "options": [
+        "HTTPS encryption",
+        "Using plain HTTP",
+        "Disabling cookies",
+        "Hiding IP addresses"
+      ],
+      "answer": "HTTPS encryption"
+    },
+    {
+      "question": "Identify the major risk of application vulnerabilities.",
+      "options": [
+        "Data breaches",
+        "Faster processing",
+        "Reduced memory usage",
+        "Increased bandwidth"
+      ],
+      "answer": "Data breaches"
+    },
+    {
+      "question": "Choose the most common form of system attack.",
+      "options": [
+        "Phishing",
+        "Denial of Service (DoS)",
+        "Password cracking",
+        "Code injection"
+      ],
+      "answer": "Denial of Service (DoS)"
+    },
+    {
+      "question": "Select the main role of an Intrusion Detection System (IDS).",
+      "options": [
+        "Logging activities",
+        "Detecting malicious traffic",
+        "Controlling data flow",
+        "Encrypting files"
+      ],
+      "answer": "Detecting malicious traffic"
+    },
+    {
+      "question": "Identify a common web application vulnerability.",
+      "options": [
+        "SQL Injection",
+        "Firewall misconfiguration",
+        "Using strong encryption",
+        "Two-factor authentication"
+      ],
+      "answer": "SQL Injection"
+    },
+    {
+      "question": "Choose the best way to mitigate system vulnerabilities.",
+      "options": [
+        "Regular patching",
+        "Ignoring updates",
+        "Using weak passwords",
+        "Disabling firewalls"
+      ],
+      "answer": "Regular patching"
+    },
+    {
+      "question": "Select the most basic type of system vulnerability.",
+      "options": [
+        "Outdated software",
+        "Strong passwords",
+        "Multifactor authentication",
+        "Intrusion detection"
+      ],
+      "answer": "Outdated software"
+    },
+    {
+      "question": "Identify the core feature of Network Security Systems.",
+      "options": [
+        "Protecting network infrastructure",
+        "File encryption",
+        "Password storage",
+        "Malware removal"
+      ],
+      "answer": "Protecting network infrastructure"
+    },
+    {
+      "question": "Choose the most effective method of securing web applications.",
+      "options": [
+        "Input validation",
+        "Ignoring error messages",
+        "Disabling security headers",
+        "Using HTTP instead of HTTPS"
+      ],
+      "answer": "Input validation"
+    },
+    {
+      "question": "Select the primary function of system security tools.",
+      "options": [
+        "Protecting systems from threats",
+        "Optimizing system performance",
+        "Deleting user data",
+        "Providing software updates"
+      ],
+      "answer": "Protecting systems from threats"
+    },
+    {
+      "question": "___________ helps in detection of system vulnerabilities.",
+      "options": [
+        "Vulnerability scanning",
+        "Rebooting the system",
+        "Disabling network ports",
+        "Encrypting the hard drive"
+      ],
+      "answer": "Vulnerability scanning"
+    },
+    {
+      "question": "Choose the key difference between IDS and IPS.",
+      "options": [
+        "IDS detects, IPS prevents",
+        "IDS encrypts, IPS decrypts",
+        "IDS blocks, IPS allows",
+        "IDS speeds up traffic, IPS slows it down"
+      ],
+      "answer": "IDS detects, IPS prevents"
+    },
+    {
+      "question": "Select the primary purpose of application security.",
+      "options": [
+        "Protecting data from unauthorized access",
+        "Speeding up applications",
+        "Improving software aesthetics",
+        "Reducing memory usage"
+      ],
+      "answer": "Protecting data from unauthorized access"
+    },
+    {
+      "question": "Identify the main risk associated with weak system passwords.",
+      "options": [
+        "Unauthorized access",
+        "Increased system speed",
+        "Reduced power consumption",
+        "Faster login times"
+      ],
+      "answer": "Unauthorized access"
+    },
+    {
+      "question": "Choose the most effective network security strategy.",
+      "options": [
+        "Layered security",
+        "Single-layer defense",
+        "Disabling firewalls",
+        "Ignoring updates"
+      ],
+      "answer": "Layered security"
+    },
+    {
+      "question": "Select the primary method for preventing web attacks.",
+      "options": [
+        "Input validation",
+        "Ignoring user input",
+        "Disabling error messages",
+        "Encrypting passwords"
+      ],
+      "answer": "Input validation"
+    },
+    {
+      "question": "Identify a tool used for monitoring network traffic.",
+      "options": [
+        "Wireshark",
+        "Malwarebytes",
+        "Notepad++",
+        "Excel"
+      ],
+      "answer": "Wireshark"
+    },
+    {
+      "question": "Choose the best practice to secure application programming.",
+      "options": [
+        "Secure coding practices",
+        "Using hardcoded passwords",
+        "Disabling encryption",
+        "Allowing all inputs"
+      ],
+      "answer": "Secure coding practices"
+    },
+    {
+      "question": "Select the most common target of web security attacks.",
+      "options": [
+        "Web servers",
+        "Desktop applications",
+        "Internal network",
+        "Mobile devices"
+      ],
+      "answer": "Web servers"
+    },
+    {
+      "question": "Identify the primary function of system hardening.",
+      "options": [
+        "Reducing attack surfaces",
+        "Increasing attack vectors",
+        "Speeding up the network",
+        "Decreasing user experience"
+      ],
+      "answer": "Reducing attack surfaces"
+    },
+    {
+      "question": "Choose the best tool for detecting anomalies in network traffic.",
+      "options": [
+        "Intrusion Detection Systems (IDS)",
+        "Word processing software",
+        "Spreadsheet software",
+        "Compression tools"
+      ],
+      "answer": "Intrusion Detection Systems (IDS)"
+    },
+    {
+      "question": "Select the key advantage of regular vulnerability assessments.",
+      "options": [
+        "Proactive threat detection",
+        "Slowing down system performance",
+        "Increasing power consumption",
+        "Ignoring security risks"
+      ],
+      "answer": "Proactive threat detection"
+    },
+    {
+      "question": "Select the primary purpose of monitoring systems.",
+      "options": [
+        "Detecting performance issues",
+        "Increasing system speed",
+        "Minimizing disk usage",
+        "Enhancing network connectivity"
+      ],
+      "answer": "Detecting performance issues"
+    },
+    {
+      "question": "Identify the most common tool used for security assessment.",
+      "options": [
+        "Nmap",
+        "Microsoft Word",
+        "Excel",
+        "Adobe Reader"
+      ],
+      "answer": "Nmap"
+    },
+    {
+      "question": "Choose the best practice for creating system backups.",
+      "options": [
+        "Schedule regular backups",
+        "Disable all backups",
+        "Use only physical storage",
+        "Only backup system logs"
+      ],
+      "answer": "Schedule regular backups"
+    },
+    {
+      "question": "Select the key benefit of performance analysis in security systems.",
+      "options": [
+        "Identifying bottlenecks",
+        "Reducing storage space",
+        "Encrypting data",
+        "Simplifying network traffic"
+      ],
+      "answer": "Identifying bottlenecks"
+    },
+    {
+      "question": "Identify the primary focus of root cause analysis.",
+      "options": [
+        "Solving immediate issues",
+        "Identifying the underlying issue",
+        "Speeding up system performance",
+        "Deleting temporary files"
+      ],
+      "answer": "Identifying the underlying issue"
+    },
+    {
+      "question": "Choose the correct element of an Information Security Policy.",
+      "options": [
+        "Access control",
+        "Daily meeting schedule",
+        "User preferences",
+        "Internet speed"
+      ],
+      "answer": "Access control"
+    },
+    {
+      "question": "Select the most common method to monitor system health.",
+      "options": [
+        "Using monitoring tools",
+        "Manually checking logs",
+        "Closing unused applications",
+        "Increasing storage space"
+      ],
+      "answer": "Using monitoring tools"
+    },
+    {
+      "question": "Identify a key feature of automated security assessment tools.",
+      "options": [
+        "Efficiency in identifying vulnerabilities",
+        "Manual user intervention",
+        "Slowing down system performance",
+        "Increasing hardware requirements"
+      ],
+      "answer": "Efficiency in identifying vulnerabilities"
+    },
+    {
+      "question": "Choose the most effective storage method for security device backups.",
+      "options": [
+        "Cloud storage",
+        "USB flash drives",
+        "Local hard drives",
+        "Emails"
+      ],
+      "answer": "Cloud storage"
+    },
+    {
+      "question": "Select the primary objective of conducting a root cause analysis.",
+      "options": [
+        "Preventing future occurrences",
+        "Creating temporary fixes",
+        "Improving performance",
+        "Backing up data"
+      ],
+      "answer": "Preventing future occurrences"
+    },
+    {
+      "question": "Identify the difference between policies and procedures in information security.",
+      "options": [
+        "Policies set the rules, procedures explain how to follow them",
+        "Policies explain technical details, procedures set the goals",
+        "Policies provide a step-by-step guide, procedures outline guidelines",
+        "Policies focus on physical security, procedures focus on network security"
+      ],
+      "answer": "Policies set the rules, procedures explain how to follow them"
+    },
+    {
+      "question": "Choose the correct tool for continuous system monitoring.",
+      "options": [
+        "Nagios",
+        "Excel",
+        "Notepad",
+        "Word"
+      ],
+      "answer": "Nagios"
+    },
+    {
+      "question": "Select the primary goal of security standards.",
+      "options": [
+        "Ensuring uniformity in security practices",
+        "Providing user manuals",
+        "Reducing network bandwidth",
+        "Enhancing system performance"
+      ],
+      "answer": "Ensuring uniformity in security practices"
+    },
+    {
+      "question": "Identify the best method to resolve performance issues in security devices.",
+      "options": [
+        "Performance tuning",
+        "Rebooting the system",
+        "Disabling security features",
+        "Disconnecting from the network"
+      ],
+      "answer": "Performance tuning"
+    },
+    {
+      "question": "Choose the best solution for automating security assessments.",
+      "options": [
+        "Vulnerability scanning tools",
+        "Manual code review",
+        "Writing logs manually",
+        "Physical surveillance"
+      ],
+      "answer": "Vulnerability scanning tools"
+    },
+    {
+      "question": "Select the key aspect of a successful backup strategy.",
+      "options": [
+        "Regular scheduling",
+        "Ad-hoc backups",
+        "Only backing up once",
+        "Storing backups in one location"
+      ],
+      "answer": "Regular scheduling"
+    },
+    {
+      "question": "Identify the difference between standards and guidelines in information security.",
+      "options": [
+        "Standards are mandatory, guidelines are recommendations",
+        "Guidelines are mandatory, standards are optional",
+        "Standards focus on user roles, guidelines focus on hardware",
+        "Guidelines explain encryption methods, standards explain storage methods"
+      ],
+      "answer": "Standards are mandatory, guidelines are recommendations"
+    },
+    {
+      "question": "Choose the most critical factor in performance analysis.",
+      "options": [
+        "Resource utilization",
+        "Network speed",
+        "User preferences",
+        "Encryption key length"
+      ],
+      "answer": "Resource utilization"
+    },
+    {
+      "question": "Select the most common issue identified through root cause analysis.",
+      "options": [
+        "System misconfiguration",
+        "High user traffic",
+        "Lack of storage space",
+        "System uptime"
+      ],
+      "answer": "System misconfiguration"
+    },
+    {
+      "question": "Identify the purpose of backup and recovery plans for security devices.",
+      "options": [
+        "Ensuring continuity in case of device failure",
+        "Reducing power consumption",
+        "Speeding up system performance",
+        "Preventing malware infections"
+      ],
+      "answer": "Ensuring continuity in case of device failure"
+    },
+    {
+      "question": "Choose the primary focus of security procedures.",
+      "options": [
+        "Defining how to implement security controls",
+        "Setting organizational goals",
+        "Monitoring system uptime",
+        "Reviewing user logs"
+      ],
+      "answer": "Defining how to implement security controls"
+    },
+    {
+      "question": "Select the best tool for root cause analysis in systems.",
+      "options": [
+        "Log analysis tools",
+        "Spreadsheet software",
+        "Presentation tools",
+        "Word processing software"
+      ],
+      "answer": "Log analysis tools"
+    },
+    {
+      "question": "Identify the key component of Information Security Policies.",
+      "options": [
+        "Access management",
+        "Reducing memory usage",
+        "Optimizing system speed",
+        "Disabling encryption"
+      ],
+      "answer": "Access management"
+    },
+    {
+      "question": "Choose the most effective way to resolve recurring security issues.",
+      "options": [
+        "Root cause analysis",
+        "Rebooting the system",
+        "Ignoring the issue",
+        "Removing security tools"
+      ],
+      "answer": "Root cause analysis"
+    },
+    {
+      "question": "Select the first step in Risk Management.",
+      "options": [
+        "Risk identification",
+        "Risk transfer",
+        "Risk monitoring",
+        "Risk avoidance"
+      ],
+      "answer": "Risk identification"
+    },
+    {
+      "question": "Identify the key component of security requirements.",
+      "options": [
+        "Access control",
+        "Faster network speed",
+        "Larger storage capacity",
+        "User-friendly interface"
+      ],
+      "answer": "Access control"
+    },
+    {
+      "question": "Choose the best method to manage third-party security risks.",
+      "options": [
+        "Vendor risk assessment",
+        "Ignoring third-party risks",
+        "Using only manual controls",
+        "Sharing access credentials"
+      ],
+      "answer": "Vendor risk assessment"
+    },
+    {
+      "question": "Select the primary goal of a security incident management system.",
+      "options": [
+        "Detecting and responding to incidents",
+        "Increasing system speed",
+        "Encrypting all data",
+        "Optimizing hardware usage"
+      ],
+      "answer": "Detecting and responding to incidents"
+    },
+    {
+      "question": "Identify the most common incident component.",
+      "options": [
+        "Detection",
+        "Increased storage",
+        "Faster processing",
+        "Higher bandwidth"
+      ],
+      "answer": "Detection"
+    },
+    {
+      "question": "Choose the correct role in risk management.",
+      "options": [
+        "Risk owner",
+        "System designer",
+        "Software developer",
+        "Project manager"
+      ],
+      "answer": "Risk owner"
+    },
+    {
+      "question": "Select the first step in risk assessment.",
+      "options": [
+        "Identifying threats",
+        "Purchasing new software",
+        "Increasing memory",
+        "Optimizing storage"
+      ],
+      "answer": "Identifying threats"
+    },
+    {
+      "question": "Identify the correct definition of risk.",
+      "options": [
+        "The potential for loss or damage",
+        "The guarantee of system success",
+        "The complete elimination of all threats",
+        "The process of encryption"
+      ],
+      "answer": "The potential for loss or damage"
+    },
+    {
+      "question": "Choose the appropriate method to classify security incidents.",
+      "options": [
+        "Severity and impact",
+        "Type of encryption used",
+        "Processing speed",
+        "System architecture"
+      ],
+      "answer": "Severity and impact"
+    },
+    {
+      "question": "Select the key responsibility of a third-party in security management.",
+      "options": [
+        "Maintaining their own security measures",
+        "Reducing organization’s data",
+        "Optimizing system resources",
+        "Providing unlimited access to all systems"
+      ],
+      "answer": "Maintaining their own security measures"
+    },
+    {
+      "question": "Identify the importance of security incident management.",
+      "options": [
+        "Minimizing system downtime",
+        "Increasing system speed",
+        "Reducing memory usage",
+        "Enhancing user experience"
+      ],
+      "answer": "Minimizing system downtime"
+    },
+    {
+      "question": "Choose the correct role of an Incident Response Team.",
+      "options": [
+        "Managing security breaches",
+        "Increasing server uptime",
+        "Optimizing system performance",
+        "Deleting old logs"
+      ],
+      "answer": "Managing security breaches"
+    },
+    {
+      "question": "Select the key element of a risk management plan.",
+      "options": [
+        "Risk mitigation strategy",
+        "User interface design",
+        "System performance report",
+        "Encryption key length"
+      ],
+      "answer": "Risk mitigation strategy"
+    },
+    {
+      "question": "Identify the correct order of incident response stages.",
+      "options": [
+        "Detection, Containment, Eradication, Recovery",
+        "Eradication, Detection, Containment, Recovery",
+        "Recovery, Detection, Eradication, Containment",
+        "Containment, Recovery, Detection, Eradication"
+      ],
+      "answer": "Detection, Containment, Eradication, Recovery"
+    },
+    {
+      "question": "Choose the primary focus of risk assessment.",
+      "options": [
+        "Identifying and evaluating risks",
+        "Optimizing data storage",
+        "Increasing system performance",
+        "Encrypting all communications"
+      ],
+      "answer": "Identifying and evaluating risks"
+    },
+    {
+      "question": "Select the most common security requirement for data protection.",
+      "options": [
+        "Encryption",
+        "Reducing file size",
+        "Speeding up data transfer",
+        "Limiting user access"
+      ],
+      "answer": "Encryption"
+    },
+    {
+      "question": "Identify the purpose of third-party security management.",
+      "options": [
+        "Ensuring that third parties meet security standards",
+        "Reducing overall costs",
+        "Increasing system speed",
+        "Encrypting third-party data"
+      ],
+      "answer": "Ensuring that third parties meet security standards"
+    },
+    {
+      "question": "Choose the most critical factor when managing an incident.",
+      "options": [
+        "Minimizing damage",
+        "Optimizing system performance",
+        "Increasing bandwidth",
+        "Reducing power consumption"
+      ],
+      "answer": "Minimizing damage"
+    },
+    {
+      "question": "Select the most important element in a risk assessment report.",
+      "options": [
+        "Risk probability",
+        "Network performance",
+        "User satisfaction",
+        "Storage capacity"
+      ],
+      "answer": "Risk probability"
+    },
+    {
+      "question": "Identify the key difference between security requirements and security policies.",
+      "options": [
+        "Requirements are specific, policies are broad",
+        "Policies focus on encryption, requirements focus on hardware",
+        "Policies are mandatory, requirements are optional",
+        "Requirements are guidelines, policies are laws"
+      ],
+      "answer": "Requirements are specific, policies are broad"
+    },
+    {
+      "question": "Choose the best method to handle a high-severity incident.",
+      "options": [
+        "Immediate containment",
+        "Ignoring the issue",
+        "Logging the incident for future review",
+        "Waiting for system performance to improve"
+      ],
+      "answer": "Immediate containment"
+    },
+    {
+      "question": "Select the best way to ensure third-party compliance with security policies.",
+      "options": [
+        "Regular audits",
+        "Ignoring third-party activities",
+        "Providing unrestricted access",
+        "Only using manual controls"
+      ],
+      "answer": "Regular audits"
+    },
+    {
+      "question": "Identify the role of risk monitoring in a security framework.",
+      "options": [
+        "Continuously tracking risk levels",
+        "Increasing system speed",
+        "Reducing data size",
+        "Encrypting passwords"
+      ],
+      "answer": "Continuously tracking risk levels"
+    },
+    {
+      "question": "Choose the most effective way to respond to an ongoing incident.",
+      "options": [
+        "Immediate containment and investigation",
+        "Optimizing hardware resources",
+        "Ignoring minor issues",
+        "Rebooting the system"
+      ],
+      "answer": "Immediate containment and investigation"
+    },
+    {
+      "question": "Select the first phase in the Incident Response Lifecycle.",
+      "options": [
+        "Detection",
+        "Containment",
+        "Preparation",
+        "Recovery"
+      ],
+      "answer": "Preparation"
+    },
+    {
+      "question": "Identify the purpose of prioritizing security incidents.",
+      "options": [
+        "To reduce downtime",
+        "To allocate resources efficiently",
+        "To save storage space",
+        "To improve system speed"
+      ],
+      "answer": "To allocate resources efficiently"
+    },
+    {
+      "question": "Choose the best tool for recording security incidents.",
+      "options": [
+        "Firewall",
+        "Incident Management System",
+        "Data Encryption Tool",
+        "Performance Analyzer"
+      ],
+      "answer": "Incident Management System"
+    },
+    {
+      "question": "Identify the step that follows containment in the Incident Response Lifecycle.",
+      "options": [
+        "Recovery",
+        "Eradication",
+        "Detection",
+        "Preparation"
+      ],
+      "answer": "Eradication"
+    },
+    {
+      "question": "Identify the most critical factor in classifying an incident.",
+      "options": [
+        "Severity of the incident",
+        "Data storage size",
+        "Time of detection",
+        "System speed"
+      ],
+      "answer": "Severity of the incident"
+    },
+    {
+      "question": "Choose the appropriate method for responding to a low-severity incident.",
+      "options": [
+        "Immediate escalation",
+        "Logging and monitoring",
+        "Deleting the record",
+        "Ignoring the incident"
+      ],
+      "answer": "Logging and monitoring"
+    },
+    {
+      "question": "Select the primary objective of Vulnerability Assessment.",
+      "options": [
+        "Detecting potential threats and weaknesses",
+        "Improving system speed",
+        "Increasing storage capacity",
+        "Enhancing user interface"
+      ],
+      "answer": "Detecting potential threats and weaknesses"
+    },
+    {
+      "question": "Identify the role of Incident Analysis in the response process.",
+      "options": [
+        "To determine the cause and impact of the incident",
+        "To speed up the network",
+        "To improve encryption",
+        "To increase data storage"
+      ],
+      "answer": "To determine the cause and impact of the incident"
+    },
+    {
+      "question": "Choose the appropriate action during the \"Eradication\" phase.",
+      "options": [
+        "Restore systems to operational state",
+        "Remove the threat from the environment",
+        "Record the incident",
+        "Increase network bandwidth"
+      ],
+      "answer": "Remove the threat from the environment"
+    },
+    {
+      "question": "Select the reason for using standard templates in incident classification.",
+      "options": [
+        "Consistency and completeness in the process",
+        "Reducing system memory usage",
+        "Improving encryption",
+        "Enhancing user experience"
+      ],
+      "answer": "Consistency and completeness in the process"
+    },
+    {
+      "question": "Identify the correct action when a high-severity incident occurs.",
+      "options": [
+        "Shut down the system",
+        "Immediate containment and investigation",
+        "Delay the response",
+        "Delete the incident record"
+      ],
+      "answer": "Immediate containment and investigation"
+    },
+    {
+      "question": "Choose the first step in analyzing an incident.",
+      "options": [
+        "Identify the root cause",
+        "Reboot the system",
+        "Optimize performance",
+        "Increase encryption"
+      ],
+      "answer": "Identify the root cause"
+    },
+    {
+      "question": "Select the key element in prioritizing an incident.",
+      "options": [
+        "Potential impact on business operations",
+        "Data storage size",
+        "System speed",
+        "Time of detection"
+      ],
+      "answer": "Potential impact on business operations"
+    },
+    {
+      "question": "Identify the main objective of the \"Recovery\" phase in Incident Response.",
+      "options": [
+        "Restore affected systems to operational status",
+        "Encrypt all data",
+        "Delete the incident record",
+        "Increase bandwidth"
+      ],
+      "answer": "Restore affected systems to operational status"
+    },
+    {
+      "question": "Choose the correct response for a moderate-severity incident.",
+      "options": [
+        "Contain, investigate, and monitor",
+        "Delay the response",
+        "Shut down the system",
+        "Ignore the incident"
+      ],
+      "answer": "Contain, investigate, and monitor"
+    },
+    {
+      "question": "Select the critical component of Vulnerability Assessment.",
+      "options": [
+        "Identifying system weaknesses",
+        "Encrypting data",
+        "Increasing memory usage",
+        "Improving bandwidth"
+      ],
+      "answer": "Identifying system weaknesses"
+    },
+    {
+      "question": "Identify the purpose of incident classification.",
+      "options": [
+        "To determine priority and response actions",
+        "To increase encryption",
+        "To reduce system downtime",
+        "To enhance storage capacity"
+      ],
+      "answer": "To determine priority and response actions"
+    },
+    {
+      "question": "Choose the most important step after recording an incident.",
+      "options": [
+        "Classifying and prioritizing the incident",
+        "Rebooting the system",
+        "Deleting the record",
+        "Increasing network bandwidth"
+      ],
+      "answer": "Classifying and prioritizing the incident"
+    },
+    {
+      "question": "Select the main goal of incident response.",
+      "options": [
+        "Minimizing the impact of the incident",
+        "Improving system speed",
+        "Deleting logs",
+        "Encrypting all data"
+      ],
+      "answer": "Minimizing the impact of the incident"
+    },
+    {
+      "question": "Identify the appropriate action after containing an incident.",
+      "options": [
+        "Conduct root cause analysis",
+        "Delete all logs",
+        "Reboot the system",
+        "Delay response"
+      ],
+      "answer": "Conduct root cause analysis"
+    },
+    {
+      "question": "Choose the correct step in the Vulnerability Assessment process.",
+      "options": [
+        "Scanning for weaknesses",
+        "Rebooting the system",
+        "Deleting files",
+        "Increasing storage space"
+      ],
+      "answer": "Scanning for weaknesses"
+    },
+    {
+      "question": "Select the best method for documenting an incident.",
+      "options": [
+        "Using standard templates",
+        "Manually writing reports",
+        "Ignoring the documentation process",
+        "Deleting logs"
+      ],
+      "answer": "Using standard templates"
+    },
+    {
+      "question": "Identify the reason for prioritizing incidents based on severity.",
+      "options": [
+        "To ensure efficient resource allocation",
+        "To increase bandwidth",
+        "To improve system speed",
+        "To reduce downtime"
+      ],
+      "answer": "To ensure efficient resource allocation"
+    },
+    {
+      "question": "Choose the most effective tool for Incident Analysis.",
+      "options": [
+        "Log analysis tool",
+        "Data encryption tool",
+        "Firewall",
+        "Performance analyzer"
+      ],
+      "answer": "Log analysis tool"
+    },
+    {
+      "question": "Select the final step in the Incident Response Lifecycle.",
+      "options": [
+        "Lessons learned and improvements",
+        "Containment",
+        "Detection",
+        "Eradication"
+      ],
+      "answer": "Lessons learned and improvements"
+    },
+    {
+      "question": "Select the main purpose of data sharing.",
+      "options": [
+        "Increase storage",
+        "Improve collaboration and decision-making",
+        "Reduce system speed",
+        "Improve encryption"
+      ],
+      "answer": "Improve collaboration and decision-making"
+    },
+    {
+      "question": "Identify the most effective method of protecting sensitive data.",
+      "options": [
+        "Firewalls",
+        "Encryption",
+        "Data compression",
+        "System reboot"
+      ],
+      "answer": "Encryption"
+    },
+    {
+      "question": "Choose the best approach to balance data privacy and utility.",
+      "options": [
+        "Encrypt all data",
+        "Apply statistical disclosure control techniques",
+        "Limit data access to one user",
+        "Delete unnecessary data"
+      ],
+      "answer": "Apply statistical disclosure control techniques"
+    },
+    {
+      "question": "Select the key reason for protecting data.",
+      "options": [
+        "Reducing bandwidth",
+        "Enhancing security and confidentiality",
+        "Improving system performance",
+        "Increasing storage space"
+      ],
+      "answer": "Enhancing security and confidentiality"
+    },
+    {
+      "question": "Identify the concept of statistical disclosure control.",
+      "options": [
+        "Methods for encrypting data",
+        "Techniques to prevent disclosure of sensitive information",
+        "Techniques to speed up networks",
+        "Approaches for increasing bandwidth"
+      ],
+      "answer": "Techniques to prevent disclosure of sensitive information"
+    },
+    {
+      "question": "Choose the most important factor in balancing data privacy.",
+      "options": [
+        "Data utility",
+        "System speed",
+        "Data storage capacity",
+        "User interface"
+      ],
+      "answer": "Data utility"
+    },
+    {
+      "question": "Select the primary type of data used in statistical disclosure control.",
+      "options": [
+        "Encrypted data",
+        "Microdata and tabular data",
+        "Compressed data",
+        "Image data"
+      ],
+      "answer": "Microdata and tabular data"
+    },
+    {
+      "question": "Identify a method for protecting tabular data.",
+      "options": [
+        "Data suppression",
+        "Network optimization",
+        "Data deletion",
+        "Rebooting systems"
+      ],
+      "answer": "Data suppression"
+    },
+    {
+      "question": "Choose the best tool for analyzing microdata.",
+      "options": [
+        "Statistical software",
+        "Firewalls",
+        "Data encryption tool",
+        "System optimizer"
+      ],
+      "answer": "Statistical software"
+    },
+    {
+      "question": "Select the principle behind ethical data sharing.",
+      "options": [
+        "Maximize utility while protecting individual privacy",
+        "Maximize speed",
+        "Reduce system downtime",
+        "Delete unnecessary files"
+      ],
+      "answer": "Maximize utility while protecting individual privacy"
+    },
+    {
+      "question": "Identify the primary ethical concern with sharing data.",
+      "options": [
+        "Bandwidth reduction",
+        "Unauthorized access and misuse",
+        "Speeding up networks",
+        "Increasing memory"
+      ],
+      "answer": "Unauthorized access and misuse"
+    },
+    {
+      "question": "Choose the most effective way to share sensitive data.",
+      "options": [
+        "Secure data transfer and encryption",
+        "Deleting all logs",
+        "Increasing network bandwidth",
+        "System reboot"
+      ],
+      "answer": "Secure data transfer and encryption"
+    },
+    {
+      "question": "Select the method for protecting microdata.",
+      "options": [
+        "Masking techniques such as anonymization",
+        "Increasing bandwidth",
+        "Deleting all files",
+        "Compressing data"
+      ],
+      "answer": "Masking techniques such as anonymization"
+    },
+    {
+      "question": "Identify the difference between microdata and tabular data.",
+      "options": [
+        "Microdata is individual-level, tabular data is aggregate-level",
+        "Microdata is encrypted, tabular data is not",
+        "Tabular data is more secure",
+        "Microdata is compressed"
+      ],
+      "answer": "Microdata is individual-level, tabular data is aggregate-level"
+    },
+    {
+      "question": "Choose the approach to ensure data privacy in tabular data.",
+      "options": [
+        "Suppressing or modifying cell values",
+        "Deleting files",
+        "Rebooting the system",
+        "Increasing system speed"
+      ],
+      "answer": "Suppressing or modifying cell values"
+    },
+    {
+      "question": "Select the main principle of data ethics.",
+      "options": [
+        "Privacy and confidentiality",
+        "Data compression",
+        "Data storage optimization",
+        "Speed enhancement"
+      ],
+      "answer": "Privacy and confidentiality"
+    },
+    {
+      "question": "Identify the role of ethics in data sharing.",
+      "options": [
+        "To ensure responsible use and protection of sensitive information",
+        "To increase network bandwidth",
+        "To improve system speed",
+        "To reduce data size"
+      ],
+      "answer": "To ensure responsible use and protection of sensitive information"
+    },
+    {
+      "question": "Choose the correct guideline for ethical data sharing.",
+      "options": [
+        "Informed consent and anonymization",
+        "Deleting all logs",
+        "Increasing storage capacity",
+        "Compressing data"
+      ],
+      "answer": "Informed consent and anonymization"
+    },
+    {
+      "question": "Select the major advantage of using statistical disclosure control.",
+      "options": [
+        "Protecting data privacy while maintaining data utility",
+        "Speeding up the system",
+        "Reducing storage space",
+        "Increasing memory usage"
+      ],
+      "answer": "Protecting data privacy while maintaining data utility"
+    },
+    {
+      "question": "Identify the ethical challenge in balancing data utility.",
+      "options": [
+        "Protecting individual privacy while maintaining usefulness",
+        "Deleting unnecessary data",
+        "Compressing all data",
+        "Increasing system speed"
+      ],
+      "answer": "Protecting individual privacy while maintaining usefulness"
+    },
+    {
+      "question": "Choose the best practice for protecting data during transfer.",
+      "options": [
+        "Encryption and secure protocols",
+        "Deleting logs",
+        "Rebooting systems",
+        "Increasing bandwidth"
+      ],
+      "answer": "Encryption and secure protocols"
+    },
+    {
+      "question": "Select the regulatory framework for data privacy in the EU.",
+      "options": [
+        "General Data Protection Regulation (GDPR)",
+        "HIPAA",
+        "PCI DSS",
+        "ISO 27001"
+      ],
+      "answer": "General Data Protection Regulation (GDPR)"
+    },
+    {
+      "question": "Identify a principle of data protection regulation.",
+      "options": [
+        "Data minimization",
+        "Increasing system speed",
+        "Enhancing bandwidth",
+        "Compressing data"
+      ],
+      "answer": "Data minimization"
+    },
+    {
+      "question": "Choose the most appropriate approach to handling microdata.",
+      "options": [
+        "Masking or anonymizing sensitive information",
+        "Deleting the data",
+        "Rebooting the system",
+        "Encrypting all files"
+      ],
+      "answer": "Masking or anonymizing sensitive information"
+    },
+    {
+      "question": "Select a method to prevent disclosure in tabular data.",
+      "options": [
+        "Data perturbation",
+        "Data compression",
+        "System optimization",
+        "Bandwidth enhancement"
+      ],
+      "answer": "Data perturbation"
+    },
+    {
+      "question": "Select the definition of \"disclosure\" in the context of data privacy.",
+      "options": [
+        "Releasing data to all",
+        "Unauthorized exposure of sensitive information",
+        "Encrypting all data",
+        "Protecting data with a password"
+      ],
+      "answer": "Unauthorized exposure of sensitive information"
+    },
+    {
+      "question": "Identify the primary risk associated with disclosure in data.",
+      "options": [
+        "Faster data processing",
+        "Re-identification of individuals",
+        "Data compression",
+        "Data transfer speed"
+      ],
+      "answer": "Re-identification of individuals"
+    },
+    {
+      "question": "Choose the best approach to estimate re-identification risk.",
+      "options": [
+        "Statistical models and algorithms",
+        "Deleting logs",
+        "Increasing bandwidth",
+        "Masking all data"
+      ],
+      "answer": "Statistical models and algorithms"
+    },
+    {
+      "question": "Select the key factor that contributes to re-identification risk.",
+      "options": [
+        "Large data sets with insufficient masking",
+        "Fast internet speed",
+        "Data compression",
+        "Network optimization"
+      ],
+      "answer": "Large data sets with insufficient masking"
+    },
+    {
+      "question": "Identify the characteristic of non-perturbative microdata masking.",
+      "options": [
+        "It modifies data values",
+        "It preserves the original data but limits access",
+        "It speeds up system performance",
+        "It deletes unnecessary data"
+      ],
+      "answer": "It preserves the original data but limits access"
+    },
+    {
+      "question": "Choose a method of perturbative microdata masking.",
+      "options": [
+        "Adding noise to the data",
+        "Compressing the data",
+        "Increasing system speed",
+        "Deleting all unused files"
+      ],
+      "answer": "Adding noise to the data"
+    },
+    {
+      "question": "Select the most common cause of information loss in microdata.",
+      "options": [
+        "Data suppression",
+        "Faster system performance",
+        "Bandwidth limitation",
+        "Redundant data encryption"
+      ],
+      "answer": "Data suppression"
+    },
+    {
+      "question": "Identify a non-perturbative masking technique.",
+      "options": [
+        "Data swapping",
+        "Data deletion",
+        "Data suppression",
+        "Data encryption"
+      ],
+      "answer": "Data suppression"
+    },
+    {
+      "question": "Choose the best strategy to reduce re-identification risk.",
+      "options": [
+        "Data masking and anonymization",
+        "System reboot",
+        "Deleting logs",
+        "Compressing data"
+      ],
+      "answer": "Data masking and anonymization"
+    },
+    {
+      "question": "Select the key advantage of perturbative masking.",
+      "options": [
+        "Reducing re-identification risk by distorting data",
+        "Increasing network speed",
+        "Enhancing data compression",
+        "Faster data processing"
+      ],
+      "answer": "Reducing re-identification risk by distorting data"
+    },
+    {
+      "question": "Identify the major drawback of non-perturbative masking.",
+      "options": [
+        "Increased re-identification risk",
+        "Slower system performance",
+        "Reduced bandwidth",
+        "Data deletion"
+      ],
+      "answer": "Increased re-identification risk"
+    },
+    {
+      "question": "Choose the appropriate situation to use perturbative masking.",
+      "options": [
+        "When it's crucial to protect individual privacy",
+        "When the system speed is slow",
+        "When bandwidth needs to be optimized",
+        "When data compression is required"
+      ],
+      "answer": "When it's crucial to protect individual privacy"
+    },
+    {
+      "question": "Select the main consequence of excessive data masking.",
+      "options": [
+        "Information loss",
+        "Increased data compression",
+        "Faster data processing",
+        "More accurate results"
+      ],
+      "answer": "Information loss"
+    },
+    {
+      "question": "Identify an example of non-perturbative masking.",
+      "options": [
+        "Data aggregation",
+        "Data deletion",
+        "Adding random noise",
+        "Data distortion"
+      ],
+      "answer": "Data aggregation"
+    },
+    {
+      "question": "Choose the best method to estimate the impact of information loss.",
+      "options": [
+        "Comparing original data with masked data",
+        "Increasing system speed",
+        "Reducing network bandwidth",
+        "Deleting unnecessary files"
+      ],
+      "answer": "Comparing original data with masked data"
+    },
+    {
+      "question": "Select the primary goal of disclosure risk estimation.",
+      "options": [
+        "Minimizing re-identification risk",
+        "Increasing system performance",
+        "Compressing the data",
+        "Deleting unnecessary files"
+      ],
+      "answer": "Minimizing re-identification risk"
+    },
+    {
+      "question": "Identify the difference between perturbative and non-perturbative masking.",
+      "options": [
+        "Perturbative masking modifies data values, non-perturbative masking limits access",
+        "Non-perturbative masking is faster",
+        "Perturbative masking increases storage space",
+        "Non-perturbative masking speeds up networks"
+      ],
+      "answer": "Perturbative masking modifies data values, non-perturbative masking limits access"
+    },
+    {
+      "question": "Choose the best approach to reduce information loss while masking.",
+      "options": [
+        "Use a minimal amount of masking required to meet privacy needs",
+        "Reboot the system regularly",
+        "Compress the data",
+        "Increase bandwidth"
+      ],
+      "answer": "Use a minimal amount of masking required to meet privacy needs"
+    },
+    {
+      "question": "Select the key reason to use non-perturbative masking.",
+      "options": [
+        "To protect original data while limiting access",
+        "To speed up the system",
+        "To reduce data size",
+        "To increase bandwidth"
+      ],
+      "answer": "To protect original data while limiting access"
+    },
+    {
+      "question": "Identify the method that involves modifying data to reduce re-identification risk.",
+      "options": [
+        "Perturbative masking",
+        "Data compression",
+        "Non-perturbative masking",
+        "Rebooting the system"
+      ],
+      "answer": "Perturbative masking"
+    },
+    {
+      "question": "Choose the correct approach to measure re-identification risk.",
+      "options": [
+        "Applying statistical algorithms and analysis",
+        "Compressing the data",
+        "Deleting logs",
+        "Rebooting systems"
+      ],
+      "answer": "Applying statistical algorithms and analysis"
+    },
+    {
+      "question": "Select the best way to handle information loss in masked microdata.",
+      "options": [
+        "Balance between data utility and privacy",
+        "Delete logs",
+        "Increase bandwidth",
+        "Compress the data"
+      ],
+      "answer": "Balance between data utility and privacy"
+    },
+    {
+      "question": "Identify a perturbative technique that can reduce disclosure risk.",
+      "options": [
+        "Data suppression",
+        "Data encryption",
+        "Adding noise to the data",
+        "Deleting data"
+      ],
+      "answer": "Adding noise to the data"
+    },
+    {
+      "question": "Choose the best approach for balancing disclosure risk and data utility.",
+      "options": [
+        "Minimize information loss while applying sufficient masking",
+        "Compress all data",
+        "Reboot the system regularly",
+        "Delete all unnecessary files"
+      ],
+      "answer": "Minimize information loss while applying sufficient masking"
+    },
+    {
+      "question": "Select the primary purpose of masking in data privacy.",
+      "options": [
+        "To protect sensitive information from unauthorized access",
+        "To compress data",
+        "To speed up the system",
+        "To increase network bandwidth"
+      ],
+      "answer": "To protect sensitive information from unauthorized access"
+    },
+    {
+      "question": "Select the definition of k-anonymity.",
+      "options": [
+        "Ensuring that every record is unique",
+        "Ensuring that each record is indistinguishable from at least k other records",
+        "Deleting all sensitive data",
+        "Compressing the data"
+      ],
+      "answer": "Ensuring that each record is indistinguishable from at least k other records"
+    },
+    {
+      "question": "Identify the main goal of privacy-preserving methods.",
+      "options": [
+        "Maximizing data storage",
+        "Protecting sensitive information from re-identification",
+        "Increasing data processing speed",
+        "Reducing bandwidth usage"
+      ],
+      "answer": "Protecting sensitive information from re-identification"
+    },
+    {
+      "question": "Choose the best definition of l-diversity.",
+      "options": [
+        "Ensuring that sensitive attributes are identical in all groups",
+        "Ensuring diversity in the sensitive attributes of each group",
+        "Masking all data",
+        "Deleting unnecessary data"
+      ],
+      "answer": "Ensuring diversity in the sensitive attributes of each group"
+    },
+    {
+      "question": "Select the key feature of t-closeness.",
+      "options": [
+        "Minimizing the distance between the distribution of a sensitive attribute in a group and its distribution in the entire dataset",
+        "Increasing data processing speed",
+        "Compressing the data",
+        "Deleting redundant data"
+      ],
+      "answer": "Minimizing the distance between the distribution of a sensitive attribute in a group and its distribution in the entire dataset"
+    },
+    {
+      "question": "Identify a method for classifying data in a multidimensional dataset.",
+      "options": [
+        "Group-based categorization",
+        "Data compression",
+        "Network optimization",
+        "Faster data retrieval"
+      ],
+      "answer": "Group-based categorization"
+    },
+    {
+      "question": "Choose the primary advantage of k-anonymity.",
+      "options": [
+        "Preventing individual identification in a dataset",
+        "Increasing data transfer speed",
+        "Compressing data for storage",
+        "Improving system performance"
+      ],
+      "answer": "Preventing individual identification in a dataset"
+    },
+    {
+      "question": "Select the primary risk of using l-diversity.",
+      "options": [
+        "It may not protect against all types of attacks",
+        "Data compression",
+        "Network overload",
+        "Increased bandwidth usage"
+      ],
+      "answer": "It may not protect against all types of attacks"
+    },
+    {
+      "question": "Identify the main concern with group-based anonymization.",
+      "options": [
+        "Loss of data utility",
+        "Faster data transfer",
+        "Increased storage requirements",
+        "Improved system performance"
+      ],
+      "answer": "Loss of data utility"
+    },
+    {
+      "question": "Choose the best approach to balance privacy and data utility in a multidimensional dataset.",
+      "options": [
+        "Use privacy-preserving methods like k-anonymity, l-diversity, and t-closeness",
+        "Compress the data",
+        "Increase bandwidth",
+        "Delete unnecessary records"
+      ],
+      "answer": "Use privacy-preserving methods like k-anonymity, l-diversity, and t-closeness"
+    },
+    {
+      "question": "Select the best privacy-preserving method for sensitive medical data.",
+      "options": [
+        "k-anonymity",
+        "Data compression",
+        "Faster network access",
+        "Data deletion"
+      ],
+      "answer": "k-anonymity"
+    },
+    {
+      "question": "Identify a key challenge of k-anonymity.",
+      "options": [
+        "It does not protect against attribute disclosure",
+        "Data compression",
+        "Network optimization",
+        "Faster system performance"
+      ],
+      "answer": "It does not protect against attribute disclosure"
+    },
+    {
+      "question": "Choose a limitation of l-diversity.",
+      "options": [
+        "It may not protect against background knowledge attacks",
+        "Compresses the data",
+        "Slower system performance",
+        "Reduces storage space"
+      ],
+      "answer": "It may not protect against background knowledge attacks"
+    },
+    {
+      "question": "Select a method that improves privacy but may lead to information loss.",
+      "options": [
+        "Group-based anonymization",
+        "Data compression",
+        "Data encryption",
+        "Bandwidth enhancement"
+      ],
+      "answer": "Group-based anonymization"
+    },
+    {
+      "question": "Identify a feature of t-closeness.",
+      "options": [
+        "It prevents the sensitive attribute from deviating too much from its overall distribution",
+        "Compresses data for better storage",
+        "Reduces bandwidth requirements",
+        "Increases processing speed"
+      ],
+      "answer": "It prevents the sensitive attribute from deviating too much from its overall distribution"
+    },
+    {
+      "question": "Choose the most appropriate method to ensure privacy in a small dataset.",
+      "options": [
+        "k-anonymity",
+        "Data encryption",
+        "Bandwidth optimization",
+        "System reboot"
+      ],
+      "answer": "k-anonymity"
+    },
+    {
+      "question": "Select the correct statement about privacy-preserving methods.",
+      "options": [
+        "They aim to protect individual privacy while maintaining data utility",
+        "They increase system speed",
+        "They optimize bandwidth",
+        "They delete all sensitive data"
+      ],
+      "answer": "They aim to protect individual privacy while maintaining data utility"
+    },
+    {
+      "question": "Identify an application of group-based anonymization.",
+      "options": [
+        "Masking identifiable information in large datasets",
+        "Compressing data for storage",
+        "Improving network speed",
+        "Data deletion"
+      ],
+      "answer": "Masking identifiable information in large datasets"
+    },
+    {
+      "question": "Choose the correct method for enhancing l-diversity in a dataset.",
+      "options": [
+        "Ensuring that each group has diverse sensitive attributes",
+        "Compressing the data",
+        "Deleting redundant records",
+        "Rebooting the system"
+      ],
+      "answer": "Ensuring that each group has diverse sensitive attributes"
+    },
+    {
+      "question": "Select the goal of k-anonymity in a dataset.",
+      "options": [
+        "Making individual records indistinguishable from at least k others",
+        "Increasing data processing speed",
+        "Compressing the data",
+        "Improving system performance"
+      ],
+      "answer": "Making individual records indistinguishable from at least k others"
+    },
+    {
+      "question": "Identify the advantage of using t-closeness over l-diversity.",
+      "options": [
+        "It reduces the risk of attribute disclosure",
+        "It compresses data more effectively",
+        "It increases system speed",
+        "It reduces storage requirements"
+      ],
+      "answer": "It reduces the risk of attribute disclosure"
+    },
+    {
+      "question": "Choose the best strategy to ensure t-closeness in a dataset.",
+      "options": [
+        "Minimize the difference in distribution between the sensitive attribute in each group and the entire dataset",
+        "Compress the data",
+        "Increase bandwidth",
+        "Delete redundant data"
+      ],
+      "answer": "Minimize the difference in distribution between the sensitive attribute in each group and the entire dataset"
+    },
+    {
+      "question": "Select a benefit of group-based anonymization.",
+      "options": [
+        "It helps protect privacy while still allowing for analysis of the data",
+        "It compresses data for faster access",
+        "It increases bandwidth",
+        "It improves system speed"
+      ],
+      "answer": "It helps protect privacy while still allowing for analysis of the data"
+    },
+    {
+      "question": "Identify a risk associated with k-anonymity.",
+      "options": [
+        "It may not protect against linkage attacks",
+        "Data compression",
+        "System overload",
+        "Bandwidth reduction"
+      ],
+      "answer": "It may not protect against linkage attacks"
+    },
+    {
+      "question": "Choose the best approach to enhance privacy in a multidimensional dataset.",
+      "options": [
+        "Apply privacy-preserving methods such as k-anonymity, l-diversity, and t-closeness",
+        "Reboot the system",
+        "Compress the data",
+        "Increase bandwidth"
+      ],
+      "answer": "Apply privacy-preserving methods such as k-anonymity, l-diversity, and t-closeness"
+    },
+    {
+      "question": "Select the primary purpose of privacy-preserving methods for graph data.",
+      "options": [
+        "To compress graph data",
+        "To prevent unauthorized access to sensitive relationships in the data",
+        "To speed up processing",
+        "To ensure network efficiency"
+      ],
+      "answer": "To prevent unauthorized access to sensitive relationships in the data"
+    },
+    {
+      "question": "Identify the key challenge in privacy preservation for time series data.",
+      "options": [
+        "Preserving data consistency",
+        "Protecting sensitive trends and patterns",
+        "Reducing data size",
+        "Increasing data speed"
+      ],
+      "answer": "Protecting sensitive trends and patterns"
+    },
+    {
+      "question": "Choose the best method for ensuring privacy in longitudinal data.",
+      "options": [
+        "Encrypting sensitive values",
+        "Aggregating data over time",
+        "Deleting records",
+        "Compressing the data"
+      ],
+      "answer": "Aggregating data over time"
+    },
+    {
+      "question": "Select the main goal of privacy-preserving methods for transaction data.",
+      "options": [
+        "To enhance system speed",
+        "To prevent the re-identification of individual transactions",
+        "To increase data storage",
+        "To improve data access"
+      ],
+      "answer": "To prevent the re-identification of individual transactions"
+    },
+    {
+      "question": "Identify a common approach to protecting time series data.",
+      "options": [
+        "Aggregation over time",
+        "Faster data compression",
+        "Network encryption",
+        "Speeding up analysis"
+      ],
+      "answer": "Aggregation over time"
+    },
+    {
+      "question": "Choose a privacy-preserving method for graph data that balances utility and privacy.",
+      "options": [
+        "k-degree anonymity",
+        "Data encryption",
+        "Faster processing",
+        "Compressing nodes"
+      ],
+      "answer": "k-degree anonymity"
+    },
+    {
+      "question": "Select a primary concern in the privacy of longitudinal data.",
+      "options": [
+        "Changes in individual behavior over time could lead to re-identification",
+        "Slower processing",
+        "Increased data storage",
+        "Faster transmission"
+      ],
+      "answer": "Changes in individual behavior over time could lead to re-identification"
+    },
+    {
+      "question": "Identify a privacy protection method suitable for transaction data.",
+      "options": [
+        "Differential privacy",
+        "Data compression",
+        "Bandwidth optimization",
+        "System reboot"
+      ],
+      "answer": "Differential privacy"
+    },
+    {
+      "question": "Choose a limitation of privacy-preserving methods for time series data.",
+      "options": [
+        "They may introduce information loss",
+        "They increase bandwidth",
+        "They reduce storage needs",
+        "They speed up data processing"
+      ],
+      "answer": "They may introduce information loss"
+    },
+    {
+      "question": "Select a method that ensures privacy in sensitive graphs.",
+      "options": [
+        "k-anonymity for graph nodes",
+        "Data compression",
+        "Faster data transmission",
+        "Network encryption"
+      ],
+      "answer": "k-anonymity for graph nodes"
+    },
+    {
+      "question": "Identify the best approach to protecting privacy in time series data.",
+      "options": [
+        "Aggregating sensitive data over time intervals",
+        "Compressing the dataset",
+        "Deleting unnecessary records",
+        "Network encryption"
+      ],
+      "answer": "Aggregating sensitive data over time intervals"
+    },
+    {
+      "question": "Choose a challenge specific to privacy-preserving longitudinal data analysis.",
+      "options": [
+        "Ensuring that trends over time do not reveal sensitive information",
+        "Compressing the data",
+        "Reducing bandwidth usage",
+        "Speeding up system processing"
+      ],
+      "answer": "Ensuring that trends over time do not reveal sensitive information"
+    },
+    {
+      "question": "Select a key requirement for privacy preservation in transaction data.",
+      "options": [
+        "Protecting details of individual transactions from re-identification",
+        "Compressing the data",
+        "Improving system speed",
+        "Reducing storage space"
+      ],
+      "answer": "Protecting details of individual transactions from re-identification"
+    },
+    {
+      "question": "Identify a method used to protect privacy in time series data.",
+      "options": [
+        "Data aggregation",
+        "Faster network encryption",
+        "Compression techniques",
+        "Data deletion"
+      ],
+      "answer": "Data aggregation"
+    },
+    {
+      "question": "Choose the most effective method for anonymizing graph data.",
+      "options": [
+        "k-degree anonymity",
+        "Data encryption",
+        "Compressing data points",
+        "Bandwidth enhancement"
+      ],
+      "answer": "k-degree anonymity"
+    },
+    {
+      "question": "Select the most effective way to protect privacy in transaction data.",
+      "options": [
+        "Differential privacy",
+        "Data compression",
+        "Encrypting transaction details",
+        "Faster network processing"
+      ],
+      "answer": "Differential privacy"
+    },
+    {
+      "question": "Identify a risk associated with longitudinal data privacy.",
+      "options": [
+        "Identifying patterns of behavior over time may lead to re-identification",
+        "Data compression issues",
+        "Slower system processing",
+        "Bandwidth overload"
+      ],
+      "answer": "Identifying patterns of behavior over time may lead to re-identification"
+    },
+    {
+      "question": "Choose the best method for privacy protection in time series data that doesn't compromise analysis.",
+      "options": [
+        "Aggregating data over fixed time intervals",
+        "Encrypting all data",
+        "Deleting unnecessary records",
+        "Compressing the dataset"
+      ],
+      "answer": "Aggregating data over fixed time intervals"
+    },
+    {
+      "question": "Select the best approach for preserving privacy in large graph data sets.",
+      "options": [
+        "k-degree anonymity",
+        "Compressing all nodes",
+        "Network encryption",
+        "System reboot"
+      ],
+      "answer": "k-degree anonymity"
+    },
+    {
+      "question": "Identify a method used to reduce privacy risk in longitudinal data.",
+      "options": [
+        "Data aggregation over time",
+        "Faster data compression",
+        "Network encryption",
+        "Deleting data"
+      ],
+      "answer": "Data aggregation over time"
+    },
+    {
+      "question": "Choose the most effective way to protect sensitive transaction data.",
+      "options": [
+        "Differential privacy",
+        "Faster data processing",
+        "Data compression",
+        "Deleting unnecessary transactions"
+      ],
+      "answer": "Differential privacy"
+    },
+    {
+      "question": "Select the key challenge in privacy-preserving time series data.",
+      "options": [
+        "Balancing utility with privacy in sensitive trends",
+        "Faster data access",
+        "Data encryption",
+        "Compressing records"
+      ],
+      "answer": "Balancing utility with privacy in sensitive trends"
+    },
+    {
+      "question": "Identify a limitation of privacy-preserving methods in graph data.",
+      "options": [
+        "They may not fully prevent re-identification of certain nodes",
+        "Data processing becomes slower",
+        "System reboot is necessary",
+        "Bandwidth is increased"
+      ],
+      "answer": "They may not fully prevent re-identification of certain nodes"
+    },
+    {
+      "question": "Choose the best privacy-preserving method for protecting the relationships in graph data.",
+      "options": [
+        "k-anonymity for graph nodes",
+        "Data compression",
+        "System reboot",
+        "Network encryption"
+      ],
+      "answer": "k-anonymity for graph nodes"
+    },
+    {
+      "question": "Select the key threat to anonymized data.",
+      "options": [
+        "Data leakage",
+        "Loss of bandwidth",
+        "Compression failure",
+        "Increased latency"
+      ],
+      "answer": "Data leakage"
+    },
+    {
+      "question": "Identify a major risk associated with k-anonymization.",
+      "options": [
+        "Data distortion",
+        "Re-identification through background knowledge",
+        "Data duplication",
+        "Loss of speed"
+      ],
+      "answer": "Re-identification through background knowledge"
+    },
+    {
+      "question": "Choose the most appropriate use case for tokenization.",
+      "options": [
+        "Protecting sensitive payment data",
+        "Compressing large datasets",
+        "Enhancing network speed",
+        "Speeding up data retrieval"
+      ],
+      "answer": "Protecting sensitive payment data"
+    },
+    {
+      "question": "Select the main benefit of tokenization compared to other anonymization techniques.",
+      "options": [
+        "Reduces data size",
+        "Protects sensitive data without modifying its structure",
+        "Increases storage capacity",
+        "Speeds up analysis"
+      ],
+      "answer": "Protects sensitive data without modifying its structure"
+    },
+    {
+      "question": "Identify a threat posed by anonymization techniques.",
+      "options": [
+        "Re-identification of anonymized individuals",
+        "Slower processing speed",
+        "Increased bandwidth",
+        "Data compression errors"
+      ],
+      "answer": "Re-identification of anonymized individuals"
+    },
+    {
+      "question": "Choose a technique for providing dynamic data protection.",
+      "options": [
+        "Tokenization",
+        "Data compression",
+        "System reboot",
+        "Increasing bandwidth"
+      ],
+      "answer": "Tokenization"
+    },
+    {
+      "question": "Select the best description of l-diversity.",
+      "options": [
+        "Ensuring each record has a unique identifier",
+        "Adding diversity to sensitive attributes to prevent re-identification",
+        "Compressing data to enhance diversity",
+        "Tokenizing sensitive data"
+      ],
+      "answer": "Adding diversity to sensitive attributes to prevent re-identification"
+    },
+    {
+      "question": "Identify a key feature of t-closeness in anonymization.",
+      "options": [
+        "Ensures data compression",
+        "Maintains the distribution of sensitive attributes across groups",
+        "Removes unnecessary records",
+        "Speeds up system processing"
+      ],
+      "answer": "Maintains the distribution of sensitive attributes across groups"
+    },
+    {
+      "question": "Choose the correct benefit of dynamic data protection.",
+      "options": [
+        "Increased data processing speed",
+        "Enhanced data privacy without modifying original structures",
+        "Reduced storage space",
+        "Faster retrieval of information"
+      ],
+      "answer": "Enhanced data privacy without modifying original structures"
+    },
+    {
+      "question": "Select the primary advantage of using tokenization for data protection.",
+      "options": [
+        "Reduces bandwidth usage",
+        "Keeps sensitive data secure without changing its format",
+        "Compresses large datasets",
+        "Removes unnecessary data points"
+      ],
+      "answer": "Keeps sensitive data secure without changing its format"
+    },
+    {
+      "question": "Identify a major limitation of k-anonymization.",
+      "options": [
+        "It may not prevent re-identification through background knowledge",
+        "Reduces data size too much",
+        "Causes slower data retrieval",
+        "Increases data storage requirements"
+      ],
+      "answer": "It may not prevent re-identification through background knowledge"
+    },
+    {
+      "question": "Choose the most effective use of tokenization in dynamic data protection.",
+      "options": [
+        "Securing credit card information",
+        "Compressing large datasets",
+        "Increasing system processing speed",
+        "Speeding up network transmission"
+      ],
+      "answer": "Securing credit card information"
+    },
+    {
+      "question": "Select a potential threat to anonymized data structures.",
+      "options": [
+        "Data being de-anonymized through correlation with other datasets",
+        "Data compression failure",
+        "Reduced storage space",
+        "Faster data transmission"
+      ],
+      "answer": "Data being de-anonymized through correlation with other datasets"
+    },
+    {
+      "question": "Identify the primary benefit of using t-closeness over k-anonymization.",
+      "options": [
+        "Ensures the distribution of sensitive attributes remains similar to the original dataset",
+        "Provides faster data processing",
+        "Reduces bandwidth requirements",
+        "Compresses unnecessary data"
+      ],
+      "answer": "Ensures the distribution of sensitive attributes remains similar to the original dataset"
+    },
+    {
+      "question": "Choose the key benefit of tokenization compared to encryption.",
+      "options": [
+        "Tokenization keeps the original data format intact",
+        "Tokenization is faster to process",
+        "Encryption uses less bandwidth",
+        "Encryption reduces data storage"
+      ],
+      "answer": "Tokenization keeps the original data format intact"
+    },
+    {
+      "question": "Select the best definition of tokenization.",
+      "options": [
+        "Replacing sensitive data elements with non-sensitive equivalents",
+        "Compressing sensitive information for storage",
+        "Encrypting data for secure access",
+        "Removing unnecessary information from datasets"
+      ],
+      "answer": "Replacing sensitive data elements with non-sensitive equivalents"
+    },
+    {
+      "question": "Identify the correct reason to use k-anonymization.",
+      "options": [
+        "To protect individual identities by ensuring each individual is indistinguishable from at least k-1 others",
+        "To speed up data processing",
+        "To reduce data storage",
+        "To remove sensitive records from datasets"
+      ],
+      "answer": "To protect individual identities by ensuring each individual is indistinguishable from at least k-1 others"
+    },
+    {
+      "question": "Choose a potential weakness of anonymization techniques.",
+      "options": [
+        "Individuals can still be re-identified through linkage with other data",
+        "Faster data retrieval",
+        "Compression errors",
+        "Bandwidth overload"
+      ],
+      "answer": "Individuals can still be re-identified through linkage with other data"
+    },
+    {
+      "question": "Select the correct definition of l-diversity.",
+      "options": [
+        "Ensuring sensitive attributes have at least l different values within each group",
+        "Compressing datasets",
+        "Encrypting sensitive information",
+        "Deleting unnecessary records"
+      ],
+      "answer": "Ensuring sensitive attributes have at least l different values within each group"
+    },
+    {
+      "question": "Identify a key benefit of using tokenization for dynamic data protection.",
+      "options": [
+        "It secures data while maintaining its usability for operational purposes",
+        "It speeds up data access",
+        "It reduces system memory usage",
+        "It enhances data compression"
+      ],
+      "answer": "It secures data while maintaining its usability for operational purposes"
+    },
+    {
+      "question": "Choose the most important use case for dynamic data protection.",
+      "options": [
+        "Securing sensitive financial transactions",
+        "Compressing network data",
+        "Increasing bandwidth",
+        "Removing unnecessary records"
+      ],
+      "answer": "Securing sensitive financial transactions"
+    },
+    {
+      "question": "Select the primary difference between k-anonymity and l-diversity.",
+      "options": [
+        "l-diversity protects against attribute disclosure by ensuring a variety of sensitive values within groups",
+        "k-anonymity increases system speed",
+        "l-diversity reduces data storage",
+        "k-anonymity compresses data"
+      ],
+      "answer": "l-diversity protects against attribute disclosure by ensuring a variety of sensitive values within groups"
+    },
+    {
+      "question": "Identify a threat that tokenization mitigates in data protection.",
+      "options": [
+        "Unauthorized access to sensitive data by replacing it with tokens",
+        "Slower processing speed",
+        "Increased data storage needs",
+        "Compression failure"
+      ],
+      "answer": "Unauthorized access to sensitive data by replacing it with tokens"
+    },
+    {
+      "question": "Choose the benefit of t-closeness over l-diversity in anonymization.",
+      "options": [
+        "t-closeness ensures that the distribution between groups",
+        "l-diversity improves system processing",
+        "t-closeness reduces data storage",
+        "l-diversity compresses the dataset"
+      ],
+      "answer": "t-closeness ensures that the distribution between groups"
+    }
+  ]
+}

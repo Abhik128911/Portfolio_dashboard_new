@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <script>
+        try {
+            var storedScheme = localStorage.getItem('mcq_color_scheme');
+            if (storedScheme === 'light' || storedScheme === 'dark') {
+                document.querySelector('meta[name="color-scheme"]').content = storedScheme;
+            }
+        } catch (e) {}
+    </script>
+    <title>MCQ Studio — Minimalist Practice &amp; Exam Platform</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+    <!-- Live region for screen-reader status announcements -->
+    <div id="live-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- ========== HEADER ========== -->
+    <header class="site-header">
+        <div class="header-inner">
+            <button type="button" class="brand-btn" id="brand-home-btn" aria-label="MCQ Studio Home">
+                <span class="brand-mark" aria-hidden="true">M</span>
+                <span class="brand-name">MCQ<span class="brand-sub">Studio</span></span>
+            </button>
+
+            <nav aria-label="Primary" class="header-actions">
+                <button type="button" class="btn btn-ghost btn-sm" id="nav-subjects-btn" hidden>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M19 12H5M12 19l-7-7 7-7"/>
+                    </svg>
+                    <span>Subjects</span>
+                </button>
+                <button type="button" class="btn btn-ghost btn-sm" id="open-shortcuts-btn" aria-label="Keyboard shortcuts and help">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="2" y="6" width="20" height="12" rx="2"/>
+                        <path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/>
+                    </svg>
+                    <span class="hide-xs">Shortcuts</span>
+                </button>
+                <button type="button" class="btn btn-ghost btn-sm" id="open-settings-btn" aria-label="Settings and theme">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="3"/>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                    </svg>
+                    <span class="hide-xs">Settings</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ========== MAIN CONTENT ========== -->
+    <main id="main-content" tabindex="-1">
+        <!-- ========== SUBJECT SELECTION VIEW ========== -->
+        <section id="subject-section" class="view-section" aria-labelledby="home-heading">
+            <div class="hero">
+                <span class="hero-kicker">Focused Practice &amp; Assessment</span>
+                <h1 id="home-heading">Select a Subject</h1>
+                <p class="hero-subtitle">Minimalist, distraction-free study sessions with instant practice feedback or timed exam simulation.</p>
+            </div>
+
+            <!-- Overall Study Summary & Subject Search -->
+            <div class="home-toolbar">
+                <div class="search-box">
+                    <label for="subject-search" class="visually-hidden">Search subjects</label>
+                    <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8"/>
+                        <path d="m21 21-4.3-4.3"/>
+                    </svg>
+                    <input type="search" id="subject-search" class="input-field" placeholder="Filter subjects..." autocomplete="off">
+                </div>
+                <div class="home-summary-pills" id="home-summary" aria-label="Overall question bank summary">
+                    <span class="summary-pill"><strong id="total-bank-subjects">0</strong> Subjects</span>
+                    <span class="summary-pill"><strong id="total-bank-questions">0</strong> Questions</span>
+                    <span class="summary-pill"><strong id="total-bank-mastered">0</strong> Completed</span>
+                </div>
+            </div>
+
+            <div id="subjects-error" class="error-banner" hidden role="alert">
+                <p>Unable to load <code>mcq.json</code>. Please verify the file is served over HTTP or refresh the page.</p>
+                <button type="button" class="btn btn-blue btn-sm" id="retry-load-btn">Retry</button>
+            </div>
+
+            <div id="subjects-container" class="subjects-grid" aria-live="polite"></div>
+        </section>
+
+        <!-- ========== QUIZ WORKSPACE VIEW ========== -->
+        <section id="quiz-section" class="view-section" hidden aria-labelledby="subject-title">
+            <!-- Top Quiz Context Bar -->
+            <div class="quiz-topbar">
+                <div class="quiz-title-group">
+                    <div class="quiz-badges">
+                        <span class="mode-badge" id="active-mode-badge">Practice Mode</span>
+                        <span class="review-badge" id="review-mode-badge" hidden>Review Mode</span>
+                    </div>
+                    <h2 class="quiz-title" id="subject-title">Subject</h2>
+                </div>
+
+                <div class="quiz-topbar-actions">
+                    <div class="timer-pill" id="timer-pill">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <circle cx="12" cy="12" r="10"/>
+                            <polyline points="12 6 12 12 16 14"/>
+                        </svg>
+                        <span id="timer" class="mono-num">00:00</span>
+                    </div>
+                    <button type="button" class="btn btn-neutral btn-sm mobile-tray-trigger" id="open-tray-btn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <rect x="3" y="3" width="7" height="7" rx="1"/>
+                            <rect x="14" y="3" width="7" height="7" rx="1"/>
+                            <rect x="3" y="14" width="7" height="7" rx="1"/>
+                            <rect x="14" y="14" width="7" height="7" rx="1"/>
+                        </svg>
+                        <span>Tray</span>
+                        <span class="tray-counter mono-num" id="mobile-tray-counter">0/0</span>
+                    </button>
+                    <button type="button" class="btn btn-green btn-sm" id="finish-top-btn">Finish</button>
+                </div>
+            </div>
+
+            <!-- Two Column Workspace -->
+            <div class="quiz-container">
+                <!-- LEFT: Question Stage -->
+                <div class="quiz-left">
+                    <!-- Progress Bar -->
+                    <div class="progress-wrapper">
+                        <div class="progress-meta">
+                            <span id="progress-label">Question 1 of 10</span>
+                            <span id="progress-answered-label" class="mono-num">0 answered</span>
+                        </div>
+                        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-track" aria-labelledby="progress-label">
+                            <div class="progress-fill" id="progress-bar"></div>
+                        </div>
+                    </div>
+
+                    <!-- Review Filter Banner (only visible in review mode) -->
+                    <div class="review-filter-bar" id="review-filter-bar" hidden>
+                        <span class="review-filter-label">Review filter:</span>
+                        <div class="filter-pills" role="group" aria-label="Filter review questions">
+                            <button type="button" class="pill-btn active" data-review-filter="all">All</button>
+                            <button type="button" class="pill-btn" data-review-filter="incorrect">Incorrect</button>
+                            <button type="button" class="pill-btn" data-review-filter="flagged">Flagged</button>
+                            <button type="button" class="pill-btn" data-review-filter="unanswered">Unanswered</button>
+                        </div>
+                    </div>
+
+                    <!-- Question Card -->
+                    <article class="question-card" id="question-card" aria-live="off">
+                        <div class="question-header">
+                            <div class="question-meta-left">
+                                <span class="question-number mono-num" id="current-question-number">Q 1 / 10</span>
+                                <span class="question-status-tag" id="question-status-tag">Unanswered</span>
+                            </div>
+
+                            <div class="question-header-actions">
+                                <button type="button" class="flag-btn" id="flag-btn" aria-pressed="false">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/>
+                                        <line x1="4" y1="22" x2="4" y2="15"/>
+                                    </svg>
+                                    <span id="flag-btn-text">Flag</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="question-stage" id="question-stage">
+                            <p id="question-text" class="question-text">Loading question...</p>
+                            <div id="options" class="options-container" role="group" aria-labelledby="question-text"></div>
+                        </div>
+
+                        <!-- Practice / Review Feedback Note -->
+                        <div id="answer-feedback" class="answer-feedback" hidden>
+                            <span id="answer-feedback-icon" aria-hidden="true"></span>
+                            <span id="answer-feedback-text"></span>
+                        </div>
+                    </article>
+
+                    <!-- Navigation & Action Controls -->
+                    <div class="nav-controls">
+                        <div class="nav-primary-row">
+                            <button type="button" class="btn btn-neutral" id="prev-btn">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <path d="M19 12H5M12 19l-7-7 7-7"/>
+                                </svg>
+                                <span>Previous</span>
+                            </button>
+
+                            <button type="button" class="btn btn-neutral btn-sm" id="next-unanswered-btn" title="Jump to next unanswered question">
+                                Next Open
+                            </button>
+
+                            <button type="button" class="btn btn-blue" id="next-btn">
+                                <span>Next</span>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                                </svg>
+                            </button>
+
+                            <button type="button" class="btn btn-green" id="finish-btn" hidden>
+                                Finish Quiz
+                            </button>
+                        </div>
+
+                        <div class="nav-secondary-row">
+                            <div class="left-utility">
+                                <button type="button" class="btn btn-red-outline btn-sm" id="clear-answer-btn" hidden>Clear Choice</button>
+                                <button type="button" class="btn btn-red-outline btn-sm" id="reset-btn">Reset Session</button>
+                            </div>
+                            <span class="keyboard-hint hide-xs">Keys: <kbd>1</kbd>–<kbd>4</kbd> answer · <kbd>←</kbd><kbd>→</kbd> navigate · <kbd>F</kbd> flag · <kbd>?</kbd> help</span>
+                        </div>
+                    </div>
+
+                    <!-- Quick Mini-Strip for Mobile/Tablet -->
+                    <div class="quick-strip-card" aria-label="Quick nearby questions">
+                        <div id="quick-strip" class="quick-strip"></div>
+                    </div>
+                </div>
+
+                <!-- RIGHT: Desktop Stats & Responsive Question Number Tray -->
+                <aside class="quiz-right" aria-label="Session statistics and question navigator">
+                    <!-- Stats Card -->
+                    <div class="panel-card stats-card">
+                        <div class="panel-header">
+                            <h3 class="panel-title">Session Overview</h3>
+                            <span class="accuracy-badge mono-num" id="accuracy-badge">0% Acc</span>
+                        </div>
+                        <div class="stats-grid">
+                            <div class="stat-box">
+                                <span class="stat-value mono-num" id="attempted-count">0</span>
+                                <span class="stat-label">Answered</span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="stat-value mono-num" id="remaining-count">0</span>
+                                <span class="stat-label">Remaining</span>
+                            </div>
+                            <div class="stat-box stat-correct" id="stat-box-correct">
+                                <span class="stat-value mono-num" id="correct-count">0</span>
+                                <span class="stat-label">Correct</span>
+                            </div>
+                            <div class="stat-box stat-incorrect" id="stat-box-incorrect">
+                                <span class="stat-value mono-num" id="incorrect-count">0</span>
+                                <span class="stat-label">Incorrect</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Desktop Question Navigator Tray -->
+                    <div class="panel-card tray-card" id="desktop-tray-host">
+                        <div id="tray-content" class="tray-content">
+                            <div class="panel-header">
+                                <h3 class="panel-title">Question Tray</h3>
+                                <span class="tray-flagged-count mono-num" id="flagged-count-badge">0 Flagged</span>
+                            </div>
+
+                            <!-- Search & Quick Jump -->
+                            <div class="tray-tools">
+                                <div class="tray-search-wrap">
+                                    <label for="tray-search" class="visually-hidden">Search questions by text or number</label>
+                                    <input type="search" id="tray-search" class="input-field input-sm" placeholder="Search text or #..." autocomplete="off">
+                                </div>
+                                <form class="jump-form" id="jump-form">
+                                    <label for="jump-input" class="visually-hidden">Jump to question number</label>
+                                    <input type="number" id="jump-input" class="input-field input-sm mono-num" min="1" placeholder="#" aria-label="Question number">
+                                    <button type="submit" class="btn btn-blue btn-sm">Go</button>
+                                </form>
+                            </div>
+
+                            <!-- Status Filters -->
+                            <div class="filter-pills" id="tray-filters" role="group" aria-label="Filter question tray">
+                                <button type="button" class="pill-btn active" data-filter="all" aria-pressed="true">All <span class="pill-count" id="count-all">0</span></button>
+                                <button type="button" class="pill-btn" data-filter="unanswered" aria-pressed="false">Open <span class="pill-count" id="count-open">0</span></button>
+                                <button type="button" class="pill-btn" data-filter="answered" aria-pressed="false">Answered <span class="pill-count" id="count-answered">0</span></button>
+                                <button type="button" class="pill-btn pill-flag" data-filter="flagged" aria-pressed="false">Flagged <span class="pill-count" id="count-flagged">0</span></button>
+                            </div>
+
+                            <!-- Range Chunks (for 150-200+ questions) -->
+                            <div class="range-pills" id="range-pills" role="group" aria-label="Question number ranges" hidden></div>
+
+                            <!-- Legend -->
+                            <div class="legend" aria-label="Question status legend">
+                                <span class="legend-item">
+                                    <span class="legend-swatch swatch-open" aria-hidden="true"></span>
+                                    <span>Open</span>
+                                </span>
+                                <span class="legend-item">
+                                    <span class="legend-swatch swatch-answered" aria-hidden="true"></span>
+                                    <span>Answered (border)</span>
+                                </span>
+                                <span class="legend-item">
+                                    <span class="legend-swatch swatch-flagged" aria-hidden="true"></span>
+                                    <span>Flagged (red)</span>
+                                </span>
+                            </div>
+
+                            <!-- Responsive Question Number Grid -->
+                            <div id="question-list" class="question-number-container" role="list" aria-label="Question numbers"></div>
+                            <p id="tray-empty-msg" class="tray-empty" hidden>No questions match this filter.</p>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </section>
+    </main>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="site-footer">
+        <p>MCQ Studio &middot; Minimalist Study Interface &middot; Progress auto-saved locally</p>
+    </footer>
+
+    <!-- ========== SESSION CONFIGURATION DIALOG ========== -->
+    <dialog id="session-dialog" class="app-dialog" closedby="any" aria-labelledby="session-dialog-title">
+        <div class="dialog-header">
+            <div>
+                <span class="dialog-kicker">Configure Session</span>
+                <h1 id="session-dialog-title" class="dialog-title">Subject</h1>
+            </div>
+            <button type="button" class="dialog-close" data-close-dialog="session-dialog" aria-label="Close session setup">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M18 6 6 18M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+
+        <form id="session-form" class="dialog-body">
+            <div class="form-group">
+                <span class="form-label">Study Mode</span>
+                <div class="segmented-grid">
+                    <label class="choice-card">
+                        <input type="radio" name="studyMode" value="practice" checked>
+                        <span class="choice-title">Practice Mode</span>
+                        <span class="choice-desc">Instant answer check and live accuracy tracking.</span>
+                    </label>
+                    <label class="choice-card">
+                        <input type="radio" name="studyMode" value="exam">
+                        <span class="choice-title">Exam Simulation</span>
+                        <span class="choice-desc">Submit &amp; grade at the end; edit answers freely.</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="session-count" class="form-label">Question Set</label>
+                    <select id="session-count" class="input-field">
+                        <option value="all">All Questions</option>
+                        <option value="10">Quick 10</option>
+                        <option value="25">Standard 25</option>
+                        <option value="50">Deep 50</option>
+                        <option value="range">Custom Range</option>
+                    </select>
+                </div>
+
+                <div class="form-group" id="exam-timer-group" hidden>
+                    <label for="exam-minutes" class="form-label">Time Limit (mins)</label>
+                    <input type="number" id="exam-minutes" class="input-field mono-num" min="0" max="300" value="0" placeholder="0 = Untimed">
+                </div>
+            </div>
+
+            <div class="form-row" id="custom-range-row" hidden>
+                <div class="form-group">
+                    <label for="range-start" class="form-label">From #</label>
+                    <input type="number" id="range-start" class="input-field mono-num" min="1" value="1">
+                </div>
+                <div class="form-group">
+                    <label for="range-end" class="form-label">To #</label>
+                    <input type="number" id="range-end" class="input-field mono-num" min="1" value="50">
+                </div>
+            </div>
+
+            <div class="form-toggles">
+                <label class="toggle-row">
+                    <span>Shuffle question order</span>
+                    <input type="checkbox" id="shuffle-questions">
+                </label>
+                <label class="toggle-row">
+                    <span>Shuffle answer options</span>
+                    <input type="checkbox" id="shuffle-options">
+                </label>
+            </div>
+
+            <div class="dialog-footer">
+                <button type="button" class="btn btn-neutral" data-close-dialog="session-dialog">Cancel</button>
+                <button type="submit" class="btn btn-blue" autofocus>Start Session</button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- ========== MOBILE QUESTION TRAY DIALOG ========== -->
+    <dialog id="tray-dialog" class="app-dialog drawer-dialog" closedby="any" aria-labelledby="tray-dialog-title">
+        <div class="dialog-header">
+            <h1 id="tray-dialog-title" class="dialog-title">Question Navigator</h1>
+            <button type="button" class="dialog-close" data-close-dialog="tray-dialog" aria-label="Close question navigator">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M18 6 6 18M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+        <div class="dialog-body" id="mobile-tray-host"></div>
+    </dialog>
+
+    <!-- ========== RESULTS DIALOG ========== -->
+    <dialog id="results-dialog" class="app-dialog results-dialog" closedby="any" aria-labelledby="results-dialog-title">
+        <div class="dialog-header">
+            <div>
+                <span class="dialog-kicker" id="results-mode-label">Session Complete</span>
+                <h1 id="results-dialog-title" class="dialog-title">Performance Summary</h1>
+            </div>
+            <button type="button" class="dialog-close" data-close-dialog="results-dialog" aria-label="Close results">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M18 6 6 18M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+
+        <div class="dialog-body results-body">
+            <div class="score-hero">
+                <div class="score-circle">
+                    <svg viewBox="0 0 180 180" width="180" height="180" aria-hidden="true">
+                        <circle class="ring-track" cx="90" cy="90" r="78" fill="none" stroke-width="10"/>
+                        <circle id="score-circle" class="ring-progress" cx="90" cy="90" r="78" fill="none" stroke-width="10"
+                                stroke-dasharray="490.09" stroke-dashoffset="490.09" stroke-linecap="round"/>
+                    </svg>
+                    <div class="score-center">
+                        <span id="score-percentage" class="mono-num">0%</span>
+                        <span class="score-sub">Score</span>
+                    </div>
+                </div>
+                <p id="results-verdict" class="results-verdict">Great effort!</p>
+            </div>
+
+            <div class="results-grid">
+                <div class="result-stat">
+                    <span class="result-label">Questions</span>
+                    <span class="result-value mono-num" id="total-questions">0</span>
+                </div>
+                <div class="result-stat">
+                    <span class="result-label">Answered</span>
+                    <span class="result-value mono-num" id="result-attempted">0</span>
+                </div>
+                <div class="result-stat is-correct">
+                    <span class="result-label">Correct</span>
+                    <span class="result-value mono-num" id="result-correct">0</span>
+                </div>
+                <div class="result-stat is-incorrect">
+                    <span class="result-label">Incorrect</span>
+                    <span class="result-value mono-num" id="result-incorrect">0</span>
+                </div>
+                <div class="result-stat">
+                    <span class="result-label">Flagged</span>
+                    <span class="result-value mono-num" id="result-flagged">0</span>
+                </div>
+                <div class="result-stat">
+                    <span class="result-label">Time Taken</span>
+                    <span class="result-value mono-num" id="result-time">00:00</span>
+                </div>
+            </div>
+
+            <div class="results-actions">
+                <button type="button" class="btn btn-blue" id="review-answers">Review Answers</button>
+                <button type="button" class="btn btn-red" id="retry-weak-btn" hidden>Retry Missed &amp; Flagged</button>
+                <div class="results-action-row">
+                    <button type="button" class="btn btn-green-outline" id="export-results-btn">Copy Summary</button>
+                    <button type="button" class="btn btn-neutral" id="restart-quiz">Restart</button>
+                    <button type="button" class="btn btn-neutral" id="back-to-subjects">Subjects</button>
+                </div>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- ========== CONFIRMATION DIALOG ========== -->
+    <dialog id="confirm-dialog" class="app-dialog confirm-dialog" closedby="any" aria-labelledby="confirm-title">
+        <div class="dialog-header">
+            <h1 id="confirm-title" class="dialog-title">Confirm Action</h1>
+            <button type="button" class="dialog-close" data-close-dialog="confirm-dialog" aria-label="Close confirmation">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M18 6 6 18M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+        <div class="dialog-body">
+            <p id="confirm-message" class="confirm-message">Are you sure?</p>
+            <div class="dialog-footer">
+                <button type="button" id="confirm-cancel-btn" class="btn btn-neutral" autofocus>Cancel</button>
+                <button type="button" id="confirm-ok-btn" class="btn btn-red">Confirm</button>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- ========== SETTINGS DIALOG ========== -->
+    <dialog id="settings-dialog" class="app-dialog" closedby="any" aria-labelledby="settings-title">
+        <div class="dialog-header">
+            <h1 id="settings-title" class="dialog-title">Preferences</h1>
+            <button type="button" class="dialog-close" data-close-dialog="settings-dialog" aria-label="Close settings">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M18 6 6 18M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+        <div class="dialog-body">
+            <div class="form-group">
+                <span class="form-label">Appearance</span>
+                <div class="theme-tri-toggle" role="radiogroup" aria-label="Color theme">
+                    <button type="button" class="theme-opt" data-theme-choice="system" aria-checked="true" role="radio">
+                        System (<span id="system-theme-hint">Light</span>)
+                    </button>
+                    <button type="button" class="theme-opt" data-theme-choice="light" aria-checked="false" role="radio">
+                        Light
+                    </button>
+                    <button type="button" class="theme-opt" data-theme-choice="dark" aria-checked="false" role="radio">
+                        Dark
+                    </button>
+                </div>
+            </div>
+
+            <div class="form-toggles">
+                <label class="toggle-row">
+                    <span>Show elapsed timer during quiz</span>
+                    <input type="checkbox" id="pref-show-timer" checked>
+                </label>
+                <label class="toggle-row">
+                    <span>Auto-advance after answering (Practice)</span>
+                    <input type="checkbox" id="pref-auto-advance">
+                </label>
+            </div>
+
+            <div class="dialog-footer">
+                <button type="button" class="btn btn-red-outline btn-sm" id="clear-all-storage-btn">Clear Saved Data</button>
+                <button type="button" class="btn btn-blue" data-close-dialog="settings-dialog" autofocus>Done</button>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- ========== SHORTCUTS & GUIDE DIALOG ========== -->
+    <dialog id="shortcuts-dialog" class="app-dialog" closedby="any" aria-labelledby="shortcuts-title">
+        <div class="dialog-header">
+            <h1 id="shortcuts-title" class="dialog-title">Shortcuts &amp; Legend</h1>
+            <button type="button" class="dialog-close" data-close-dialog="shortcuts-dialog" aria-label="Close shortcuts">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M18 6 6 18M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+        <div class="dialog-body">
+            <div class="shortcuts-list">
+                <div class="shortcut-row">
+                    <span>Select option A–D</span>
+                    <span class="shortcut-keys"><kbd>1</kbd>–<kbd>4</kbd> or <kbd>A</kbd>–<kbd>D</kbd></span>
+                </div>
+                <div class="shortcut-row">
+                    <span>Previous / Next question</span>
+                    <span class="shortcut-keys"><kbd>←</kbd> <kbd>→</kbd></span>
+                </div>
+                <div class="shortcut-row">
+                    <span>Flag / Unflag current question</span>
+                    <span class="shortcut-keys"><kbd>F</kbd></span>
+                </div>
+                <div class="shortcut-row">
+                    <span>Focus / Open Question Tray</span>
+                    <span class="shortcut-keys"><kbd>G</kbd></span>
+                </div>
+                <div class="shortcut-row">
+                    <span>Toggle Shortcuts help</span>
+                    <span class="shortcut-keys"><kbd>?</kbd></span>
+                </div>
+            </div>
+            <div class="dialog-footer">
+                <button type="button" class="btn btn-blue" data-close-dialog="shortcuts-dialog" autofocus>Got it</button>
+            </div>
+        </div>
+    </dialog>
+
+    <script src="script.js"></script>
+</body>
+</html>
