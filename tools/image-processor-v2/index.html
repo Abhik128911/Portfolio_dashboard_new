@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const savedScheme = localStorage.getItem('pixelvault-color-scheme');
+      if (savedScheme === 'light' || savedScheme === 'dark') {
+        document.querySelector('meta[name="color-scheme"]').content = savedScheme;
+      }
+    } catch (_) {}
+  </script>
+  <title>PixelVault Studio — Client-Side Image &amp; PDF Processor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to workspace</a>
+
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="header-left">
+        <a href="../../index.html" class="back-link" aria-label="Back to Portfolio">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+          <span class="back-text">Portfolio</span>
+        </a>
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+          </div>
+          <div class="brand-copy">
+            <h1>PixelVault Studio</h1>
+            <p class="brand-subtitle">Static · Zero-Storage · 100% Browser-Side</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" id="privacy-info-btn" class="pill-btn pill-privacy" title="Zero-server privacy details">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>No Server Storage</span>
+        </button>
+
+        <button type="button" id="end-session-btn" class="btn btn-ghost btn-danger-soft" title="Clear all files and wipe browser memory">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+          <span class="btn-label">End Session</span>
+        </button>
+
+        <button type="button" id="theme-toggle-btn" class="icon-btn" aria-label="Toggle color theme">
+          <svg class="theme-icon-sun" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg class="theme-icon-moon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          <span class="visually-hidden theme-label-light">Switch to light theme</span>
+          <span class="visually-hidden theme-label-dark">Switch to dark theme</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Primary Tool Navigation -->
+    <nav class="tool-nav" aria-label="Image and PDF tools">
+      <div class="tablist" role="tablist" aria-label="Studio modes">
+        <button type="button" role="tab" id="tab-editor" class="tab-btn" aria-selected="true" aria-controls="panel-editor">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></svg>
+          <span>Edit &amp; Convert</span>
+        </button>
+        <button type="button" role="tab" id="tab-converter" class="tab-btn" aria-selected="false" aria-controls="panel-converter" tabindex="-1">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg>
+          <span>All File Converter</span>
+        </button>
+        <button type="button" role="tab" id="tab-passport" class="tab-btn" aria-selected="false" aria-controls="panel-passport" tabindex="-1">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M7 21v-2a4 4 0 0 1 4-4h2a4 4 0 0 1 4 4v2"/></svg>
+          <span>Passport Photo</span>
+        </button>
+        <button type="button" role="tab" id="tab-batch" class="tab-btn" aria-selected="false" aria-controls="panel-batch" tabindex="-1">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg>
+          <span>Batch &amp; Compress</span>
+        </button>
+        <button type="button" role="tab" id="tab-collage" class="tab-btn" aria-selected="false" aria-controls="panel-collage" tabindex="-1">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 12h18"/><path d="M12 3v18"/></svg>
+          <span>Collage Maker</span>
+        </button>
+        <button type="button" role="tab" id="tab-pdf" class="tab-btn" aria-selected="false" aria-controls="panel-pdf" tabindex="-1">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+          <span>PDF Merge &amp; Split</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Main Workspace -->
+    <main id="main-content" class="app-main" tabindex="-1">
+      <!-- ==================== TAB 1: EDIT & CONVERT ==================== -->
+      <section id="panel-editor" class="workspace-panel" role="tabpanel" aria-labelledby="tab-editor">
+        <!-- Empty Upload Dropzone -->
+        <div id="editor-dropzone" class="dropzone-card">
+          <input type="file" id="editor-file-input" accept="image/*,.png,.jpg,.jpeg,.webp,.gif,.bmp,.svg,.avif,.ico,.cur,.tiff,.tif,.heic,.heif,.tga,.ppm,.pgm,.txt" hidden>
+          <div class="dropzone-inner">
+            <div class="dropzone-icon" aria-hidden="true">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+            </div>
+            <h2>Drop any image to edit, compress, or convert</h2>
+            <p class="dropzone-desc">Supports JPG, JPEG, PNG, WebP, AVIF, GIF, BMP, TIFF, HEIC, SVG, ICO, CUR, TGA, PPM &amp; Base64. Processed locally in RAM — nothing is ever uploaded or saved.</p>
+            <div class="dropzone-actions">
+              <button type="button" id="editor-browse-btn" class="btn btn-primary btn-lg">
+                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+                Choose Image
+              </button>
+              <button type="button" id="editor-paste-btn" class="btn btn-secondary btn-lg">
+                Paste from Clipboard
+              </button>
+            </div>
+            <div class="format-pills" aria-label="Supported formats">
+              <span>JPG</span><span>JPEG</span><span>PNG</span><span>WebP</span><span>AVIF</span><span>GIF</span><span>BMP</span><span>SVG</span><span>ICO</span><span>PDF</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Active Editor Studio -->
+        <div id="editor-workspace" class="studio-grid" hidden>
+          <!-- Left / Center Canvas Stage -->
+          <div class="stage-column">
+            <div class="stage-toolbar">
+              <div class="toolbar-group">
+                <button type="button" id="editor-undo-btn" class="btn btn-ghost btn-sm" disabled title="Undo last edit">
+                  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
+                  Undo
+                </button>
+                <button type="button" id="editor-redo-btn" class="btn btn-ghost btn-sm" disabled title="Redo edit">
+                  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3l3 2.7"/></svg>
+                  Redo
+                </button>
+                <button type="button" id="editor-reset-btn" class="btn btn-ghost btn-sm" title="Reset all adjustments">Reset</button>
+              </div>
+              <div class="toolbar-group">
+                <button type="button" id="editor-compare-btn" class="btn btn-ghost btn-sm" aria-pressed="false" title="Hold or toggle to compare original vs edited">
+                  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><rect width="18" height="18" x="3" y="3" rx="2"/></svg>
+                  Compare
+                </button>
+                <button type="button" id="editor-change-file-btn" class="btn btn-secondary btn-sm">New Image</button>
+                <button type="button" id="toolbar-export-btn" class="btn btn-primary btn-sm">
+                  <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                  Export
+                </button>
+              </div>
+            </div>
+
+            <div class="canvas-stage" id="editor-stage">
+              <div class="canvas-checkerboard">
+                <canvas id="editor-canvas" aria-label="Edited image preview"></canvas>
+                <!-- Interactive Crop Overlay -->
+                <div id="crop-overlay" class="crop-overlay" hidden>
+                  <div id="crop-box" class="crop-box">
+                    <div class="crop-grid" aria-hidden="true"></div>
+                    <button type="button" class="crop-handle nw" data-handle="nw" aria-label="Resize top left crop corner"></button>
+                    <button type="button" class="crop-handle ne" data-handle="ne" aria-label="Resize top right crop corner"></button>
+                    <button type="button" class="crop-handle sw" data-handle="sw" aria-label="Resize bottom left crop corner"></button>
+                    <button type="button" class="crop-handle se" data-handle="se" aria-label="Resize bottom right crop corner"></button>
+                  </div>
+                </div>
+                <!-- Compare Original Overlay -->
+                <div id="compare-overlay" class="compare-overlay" hidden>
+                  <canvas id="compare-original-canvas" aria-hidden="true"></canvas>
+                  <div class="compare-divider" id="compare-divider">
+                    <span class="compare-handle" aria-hidden="true">↔</span>
+                  </div>
+                  <input type="range" id="compare-slider" class="compare-range" min="0" max="100" value="50" aria-label="Before and after comparison position">
+                </div>
+              </div>
+            </div>
+
+            <div class="stage-meta-bar">
+              <div class="meta-chips">
+                <span class="meta-chip" id="editor-file-name">image.png</span>
+                <span class="meta-chip" id="editor-dimensions">0 × 0 px</span>
+                <span class="meta-chip" id="editor-orig-size">0 KB</span>
+                <span class="meta-chip meta-chip-accent" id="editor-est-size" hidden>Est: —</span>
+              </div>
+              <label class="toggle-inline" for="auto-clear-download">
+                <input type="checkbox" id="auto-clear-download">
+                <span>Wipe memory after download</span>
+              </label>
+            </div>
+
+            <!-- Export Result Card -->
+            <div id="editor-result-card" class="result-banner" hidden>
+              <div class="result-info">
+                <strong id="editor-result-title">Export Ready</strong>
+                <p id="editor-result-stats"></p>
+              </div>
+              <div class="result-actions">
+                <button type="button" id="editor-download-btn" class="btn btn-primary">
+                  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                  Download File
+                </button>
+                <button type="button" id="editor-clear-file-btn" class="btn btn-secondary">Clear Image</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Controls Inspector -->
+          <aside class="inspector-column" aria-label="Image editing tools">
+            <div class="subtabs" role="tablist" aria-label="Editor categories">
+              <button type="button" role="tab" class="subtab-btn" data-subtab="transform" aria-selected="true">Transform</button>
+              <button type="button" role="tab" class="subtab-btn" data-subtab="adjust" aria-selected="false">Adjust</button>
+              <button type="button" role="tab" class="subtab-btn" data-subtab="markup" aria-selected="false">Draw &amp; Text</button>
+              <button type="button" role="tab" class="subtab-btn" data-subtab="background" aria-selected="false">Background</button>
+              <button type="button" role="tab" class="subtab-btn" data-subtab="export" aria-selected="false">Compress</button>
+            </div>
+
+            <!-- Subpanel: Transform & Crop -->
+            <div class="subpanel" data-subpanel="transform">
+              <div class="control-section">
+                <h3>Rotate &amp; Flip</h3>
+                <div class="btn-grid-4">
+                  <button type="button" id="rotate-left-btn" class="btn btn-secondary btn-sm" title="Rotate 90 degrees left">↺ 90°</button>
+                  <button type="button" id="rotate-right-btn" class="btn btn-secondary btn-sm" title="Rotate 90 degrees right">↻ 90°</button>
+                  <button type="button" id="flip-h-btn" class="btn btn-secondary btn-sm" title="Flip horizontally">⇄ Flip H</button>
+                  <button type="button" id="flip-v-btn" class="btn btn-secondary btn-sm" title="Flip vertically">⇅ Flip V</button>
+                </div>
+                <div class="slider-field">
+                  <div class="slider-header">
+                    <label for="straighten-range">Straighten Angle</label>
+                    <output id="straighten-val">0°</output>
+                  </div>
+                  <input type="range" id="straighten-range" min="-45" max="45" step="1" value="0">
+                </div>
+              </div>
+
+              <div class="control-section">
+                <h3>Crop</h3>
+                <div class="crop-controls-row">
+                  <button type="button" id="toggle-crop-btn" class="btn btn-secondary btn-sm">Start Crop</button>
+                  <button type="button" id="apply-crop-btn" class="btn btn-primary btn-sm" hidden>Apply Crop</button>
+                  <button type="button" id="cancel-crop-btn" class="btn btn-ghost btn-sm" hidden>Cancel</button>
+                </div>
+                <div class="chip-group" id="crop-aspect-group">
+                  <button type="button" class="chip-btn active" data-ratio="free">Free</button>
+                  <button type="button" class="chip-btn" data-ratio="1">1:1</button>
+                  <button type="button" class="chip-btn" data-ratio="1.3333">4:3</button>
+                  <button type="button" class="chip-btn" data-ratio="1.7778">16:9</button>
+                  <button type="button" class="chip-btn" data-ratio="0.8">4:5</button>
+                  <button type="button" class="chip-btn" data-ratio="0.5625">9:16</button>
+                </div>
+              </div>
+
+              <div class="control-section">
+                <h3>Resize Dimensions</h3>
+                <div class="two-col-inputs">
+                  <div class="field">
+                    <label for="resize-w">Width (px)</label>
+                    <input type="number" id="resize-w" min="1" max="12000">
+                  </div>
+                  <div class="field">
+                    <label for="resize-h">Height (px)</label>
+                    <input type="number" id="resize-h" min="1" max="12000">
+                  </div>
+                </div>
+                <div class="resize-actions">
+                  <label class="toggle-inline" for="lock-aspect">
+                    <input type="checkbox" id="lock-aspect" checked>
+                    <span>Lock aspect ratio</span>
+                  </label>
+                  <button type="button" id="apply-resize-btn" class="btn btn-secondary btn-sm">Apply Size</button>
+                </div>
+                <div class="chip-group">
+                  <button type="button" class="chip-btn resize-preset" data-scale="0.75">75%</button>
+                  <button type="button" class="chip-btn resize-preset" data-scale="0.5">50%</button>
+                  <button type="button" class="chip-btn resize-preset" data-scale="0.25">25%</button>
+                  <button type="button" class="chip-btn resize-preset" data-w="1920">1080p W</button>
+                  <button type="button" class="chip-btn resize-preset" data-w="1080">1080px</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Subpanel: Adjustments & Filters -->
+            <div class="subpanel" data-subpanel="adjust" hidden>
+              <div class="control-section">
+                <h3>Filter Presets</h3>
+                <div class="chip-group" id="filter-presets">
+                  <button type="button" class="chip-btn active" data-preset="none">Original</button>
+                  <button type="button" class="chip-btn" data-preset="vivid">Vivid</button>
+                  <button type="button" class="chip-btn" data-preset="studio">Studio</button>
+                  <button type="button" class="chip-btn" data-preset="cinematic">Cinematic</button>
+                  <button type="button" class="chip-btn" data-preset="matte">Matte</button>
+                  <button type="button" class="chip-btn" data-preset="bw">B&amp;W</button>
+                  <button type="button" class="chip-btn" data-preset="noir">Noir</button>
+                  <button type="button" class="chip-btn" data-preset="warm">Warm</button>
+                  <button type="button" class="chip-btn" data-preset="cool">Cool</button>
+                  <button type="button" class="chip-btn" data-preset="emerald">Emerald</button>
+                  <button type="button" class="chip-btn" data-preset="sunset">Sunset</button>
+                  <button type="button" class="chip-btn" data-preset="vintage">Vintage</button>
+                  <button type="button" class="chip-btn" data-preset="dramatic">Dramatic</button>
+                </div>
+              </div>
+
+              <div class="control-section">
+                <h3>Color &amp; Tone</h3>
+                <div class="slider-field">
+                  <div class="slider-header"><label for="adj-brightness">Brightness</label><output id="adj-brightness-val">100%</output></div>
+                  <input type="range" id="adj-brightness" min="0" max="200" value="100">
+                </div>
+                <div class="slider-field">
+                  <div class="slider-header"><label for="adj-contrast">Contrast</label><output id="adj-contrast-val">100%</output></div>
+                  <input type="range" id="adj-contrast" min="0" max="200" value="100">
+                </div>
+                <div class="slider-field">
+                  <div class="slider-header"><label for="adj-saturate">Saturation</label><output id="adj-saturate-val">100%</output></div>
+                  <input type="range" id="adj-saturate" min="0" max="200" value="100">
+                </div>
+                <div class="slider-field">
+                  <div class="slider-header"><label for="adj-hue">Hue Shift</label><output id="adj-hue-val">0°</output></div>
+                  <input type="range" id="adj-hue" min="-180" max="180" value="0">
+                </div>
+                <div class="slider-field">
+                  <div class="slider-header"><label for="adj-sepia">Sepia</label><output id="adj-sepia-val">0%</output></div>
+                  <input type="range" id="adj-sepia" min="0" max="100" value="0">
+                </div>
+                <div class="slider-field">
+                  <div class="slider-header"><label for="adj-blur">Blur</label><output id="adj-blur-val">0px</output></div>
+                  <input type="range" id="adj-blur" min="0" max="20" step="0.5" value="0">
+                </div>
+                <div class="slider-field">
+                  <div class="slider-header"><label for="adj-vignette">Vignette</label><output id="adj-vignette-val">0%</output></div>
+                  <input type="range" id="adj-vignette" min="0" max="100" value="0">
+                </div>
+                <div class="toggle-row">
+                  <label class="toggle-inline" for="adj-invert">
+                    <input type="checkbox" id="adj-invert">
+                    <span>Invert Colors</span>
+                  </label>
+                  <button type="button" id="reset-adjustments-btn" class="btn btn-ghost btn-sm">Reset Tone</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Subpanel: Draw & Text Markup -->
+            <div class="subpanel" data-subpanel="markup" hidden>
+              <div class="control-section">
+                <h3>Freehand Draw &amp; Shapes</h3>
+                <div class="chip-group" id="markup-tool-group">
+                  <button type="button" class="chip-btn active" data-tool="none">Pointer</button>
+                  <button type="button" class="chip-btn" data-tool="pen">Pen</button>
+                  <button type="button" class="chip-btn" data-tool="rect">Box</button>
+                  <button type="button" class="chip-btn" data-tool="arrow">Arrow</button>
+                  <button type="button" class="chip-btn" data-tool="redact">Blur/Redact</button>
+                </div>
+                <div class="two-col-inputs">
+                  <div class="field">
+                    <label for="brush-color">Stroke Color</label>
+                    <input type="color" id="brush-color" value="#ef4444">
+                  </div>
+                  <div class="field">
+                    <label for="brush-size">Stroke Width</label>
+                    <input type="number" id="brush-size" min="1" max="60" value="6">
+                  </div>
+                </div>
+              </div>
+
+              <div class="control-section">
+                <h3>Add Text / Watermark</h3>
+                <div class="field">
+                  <label for="watermark-text">Text Content</label>
+                  <input type="text" id="watermark-text" placeholder="e.g. © Your Name">
+                </div>
+                <div class="two-col-inputs">
+                  <div class="field">
+                    <label for="watermark-color">Color</label>
+                    <input type="color" id="watermark-color" value="#ffffff">
+                  </div>
+                  <div class="field">
+                    <label for="watermark-size">Font Size</label>
+                    <input type="number" id="watermark-size" min="12" max="240" value="42">
+                  </div>
+                </div>
+                <div class="two-col-inputs">
+                  <div class="field">
+                    <label for="watermark-pos">Placement</label>
+                    <select id="watermark-pos">
+                      <option value="center">Center</option>
+                      <option value="bottom-right" selected>Bottom Right</option>
+                      <option value="bottom-left">Bottom Left</option>
+                      <option value="top-right">Top Right</option>
+                      <option value="top-left">Top Left</option>
+                      <option value="tile">Tiled Pattern</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="watermark-opacity">Opacity (%)</label>
+                    <input type="number" id="watermark-opacity" min="10" max="100" value="85">
+                  </div>
+                </div>
+                <button type="button" id="apply-text-btn" class="btn btn-secondary btn-sm btn-full">Stamp Text onto Image</button>
+              </div>
+            </div>
+
+            <!-- Subpanel: Background Remover & New Background -->
+            <div class="subpanel" data-subpanel="background" hidden>
+              <div class="control-section">
+                <h3>1. Remove Background</h3>
+                <p class="helper-text">Use <strong>AI Cutout</strong> for people/photos, or <strong>Auto Remove BG</strong> &amp; <strong>Magic Wand</strong> for solid/studio backgrounds.</p>
+                <div class="btn-row">
+                  <button type="button" id="ai-remove-bg-btn" class="btn btn-primary btn-sm">AI Cutout</button>
+                  <button type="button" id="auto-edge-bg-btn" class="btn btn-secondary btn-sm">Auto Remove BG</button>
+                  <button type="button" id="restore-bg-btn" class="btn btn-ghost btn-sm">Restore</button>
+                </div>
+                <div id="ai-bg-progress" class="progress-wrap" hidden>
+                  <progress id="ai-progress-bar" max="100" value="0"></progress>
+                  <span id="ai-progress-label">Loading model…</span>
+                </div>
+                <div class="chip-group" id="bg-touchup-group">
+                  <button type="button" id="wand-bg-btn" class="chip-btn" data-bgtool="wand">Magic Wand (Click BG)</button>
+                  <button type="button" id="erase-bg-btn" class="chip-btn" data-bgtool="bg-erase">Erase Brush</button>
+                  <button type="button" id="restore-brush-btn" class="chip-btn" data-bgtool="bg-restore">Restore Brush</button>
+                </div>
+                <div class="slider-field">
+                  <div class="slider-header">
+                    <label for="bg-tolerance">Edge Sensitivity (Auto / Wand)</label>
+                    <output id="bg-tolerance-val">34</output>
+                  </div>
+                  <input type="range" id="bg-tolerance" min="5" max="120" value="34">
+                </div>
+                <div class="slider-field">
+                  <div class="slider-header">
+                    <label for="bg-brush-size">Touch-Up Brush Size</label>
+                    <output id="bg-brush-size-val">26px</output>
+                  </div>
+                  <input type="range" id="bg-brush-size" min="6" max="90" value="26">
+                </div>
+                <details class="compact-details">
+                  <summary>Fine-tune by specific color (Eyedropper)</summary>
+                  <div class="details-body">
+                    <div class="two-col-inputs">
+                      <div class="field">
+                        <label for="bg-key-color">Target Color</label>
+                        <input type="color" id="bg-key-color" value="#ffffff">
+                      </div>
+                      <div class="field">
+                        <label>&nbsp;</label>
+                        <button type="button" id="pick-bg-color-btn" class="btn btn-secondary btn-sm">Eyedropper</button>
+                      </div>
+                    </div>
+                    <button type="button" id="remove-color-bg-btn" class="btn btn-secondary btn-sm btn-full">Remove Picked Color</button>
+                  </div>
+                </details>
+              </div>
+
+              <div class="control-section">
+                <h3>2. New Background (Live Preview)</h3>
+                <div class="chip-group" id="new-bg-mode-group">
+                  <button type="button" class="chip-btn active" data-bgmode="transparent">Transparent</button>
+                  <button type="button" class="chip-btn" data-bgmode="solid">Color</button>
+                  <button type="button" class="chip-btn" data-bgmode="gradient">Gradient</button>
+                  <button type="button" class="chip-btn" data-bgmode="image">Photo / Backdrop</button>
+                </div>
+
+                <!-- Solid Color Panel -->
+                <div id="bg-panel-solid" class="bg-subpanel" hidden>
+                  <div class="swatch-grid" id="editor-bg-swatches" aria-label="Studio background colors">
+                    <button type="button" class="swatch-btn active" data-color="#ffffff" style="--sw:#ffffff" title="Pure White"></button>
+                    <button type="button" class="swatch-btn" data-color="#f1f5f9" style="--sw:#f1f5f9" title="Soft Gray"></button>
+                    <button type="button" class="swatch-btn" data-color="#fef3c7" style="--sw:#fef3c7" title="Warm Cream"></button>
+                    <button type="button" class="swatch-btn" data-color="#dbeafe" style="--sw:#dbeafe" title="Sky Blue"></button>
+                    <button type="button" class="swatch-btn" data-color="#3b82f6" style="--sw:#3b82f6" title="Studio Blue"></button>
+                    <button type="button" class="swatch-btn" data-color="#1d4ed8" style="--sw:#1d4ed8" title="Royal Blue"></button>
+                    <button type="button" class="swatch-btn" data-color="#d1fae5" style="--sw:#d1fae5" title="Mint"></button>
+                    <button type="button" class="swatch-btn" data-color="#ede9fe" style="--sw:#ede9fe" title="Lavender"></button>
+                    <button type="button" class="swatch-btn" data-color="#ffe4e6" style="--sw:#ffe4e6" title="Soft Rose"></button>
+                    <button type="button" class="swatch-btn" data-color="#dc2626" style="--sw:#dc2626" title="Crimson"></button>
+                    <button type="button" class="swatch-btn" data-color="#334155" style="--sw:#334155" title="Charcoal"></button>
+                    <button type="button" class="swatch-btn" data-color="#0f172a" style="--sw:#0f172a" title="Midnight"></button>
+                  </div>
+                  <div class="field">
+                    <label for="bg-fill-color1">Custom Background Color</label>
+                    <input type="color" id="bg-fill-color1" value="#ffffff">
+                  </div>
+                </div>
+
+                <!-- Gradient Panel -->
+                <div id="bg-panel-gradient" class="bg-subpanel" hidden>
+                  <div class="swatch-grid" id="editor-grad-swatches" aria-label="Gradient background presets">
+                    <button type="button" class="swatch-btn" data-c1="#ff7e5f" data-c2="#feb47b" style="--sw:linear-gradient(135deg,#ff7e5f,#feb47b)" title="Sunset"></button>
+                    <button type="button" class="swatch-btn" data-c1="#2563eb" data-c2="#06b6d4" style="--sw:linear-gradient(135deg,#2563eb,#06b6d4)" title="Ocean"></button>
+                    <button type="button" class="swatch-btn" data-c1="#4f46e5" data-c2="#9333ea" style="--sw:linear-gradient(135deg,#4f46e5,#9333ea)" title="Royal Indigo"></button>
+                    <button type="button" class="swatch-btn" data-c1="#059669" data-c2="#34d399" style="--sw:linear-gradient(135deg,#059669,#34d399)" title="Emerald"></button>
+                    <button type="button" class="swatch-btn" data-c1="#f8fafc" data-c2="#cbd5e1" style="--sw:linear-gradient(135deg,#f8fafc,#cbd5e1)" title="Light Studio"></button>
+                    <button type="button" class="swatch-btn" data-c1="#0f172a" data-c2="#1e3a8a" style="--sw:linear-gradient(135deg,#0f172a,#1e3a8a)" title="Deep Studio"></button>
+                  </div>
+                  <div class="two-col-inputs">
+                    <div class="field"><label for="bg-grad-c1">Start Color</label><input type="color" id="bg-grad-c1" value="#2563eb"></div>
+                    <div class="field"><label for="bg-grad-c2">End Color</label><input type="color" id="bg-grad-c2" value="#06b6d4"></div>
+                  </div>
+                  <div class="slider-field">
+                    <div class="slider-header"><label for="bg-grad-angle">Angle</label><output id="bg-grad-angle-val">135°</output></div>
+                    <input type="range" id="bg-grad-angle" min="0" max="360" value="135">
+                  </div>
+                </div>
+
+                <!-- Photo / Backdrop Panel -->
+                <div id="bg-panel-image" class="bg-subpanel" hidden>
+                  <input type="file" id="bg-image-input" accept="image/*" hidden>
+                  <button type="button" id="bg-image-btn" class="btn btn-secondary btn-sm btn-full">Upload Photo as New Background</button>
+                  <div class="chip-group" id="bg-backdrop-presets">
+                    <button type="button" class="chip-btn" data-backdrop="studio-glow">Studio Glow</button>
+                    <button type="button" class="chip-btn" data-backdrop="dots">Dot Pattern</button>
+                    <button type="button" class="chip-btn" data-backdrop="grid">Subtle Grid</button>
+                    <button type="button" class="chip-btn" data-backdrop="stripes">Diagonal</button>
+                  </div>
+                  <div class="slider-field">
+                    <div class="slider-header"><label for="bg-blur-range">Background Blur (Bokeh)</label><output id="bg-blur-val">0px</output></div>
+                    <input type="range" id="bg-blur-range" min="0" max="20" step="1" value="0">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Subpanel: Compression & Size Settings -->
+            <div class="subpanel" data-subpanel="export" hidden>
+              <div class="control-section">
+                <h3>Quality &amp; Smart Compression</h3>
+                <div id="export-quality-wrap" class="slider-field">
+                  <div class="slider-header">
+                    <label for="export-quality">Quality</label>
+                    <output id="export-quality-val">88%</output>
+                  </div>
+                  <input type="range" id="export-quality" min="10" max="100" value="88">
+                </div>
+
+                <div id="export-target-wrap" class="control-subsection">
+                  <label class="toggle-inline" for="use-target-kb">
+                    <input type="checkbox" id="use-target-kb">
+                    <span>Compress to Target File Size</span>
+                  </label>
+                  <div id="target-kb-controls" hidden>
+                    <div class="slider-field">
+                      <div class="slider-header">
+                        <label for="target-kb-input">Max Size (KB)</label>
+                        <output id="target-kb-val">250 KB</output>
+                      </div>
+                      <input type="range" id="target-kb-input" min="10" max="5000" step="10" value="250">
+                    </div>
+                  </div>
+                </div>
+
+                <p class="privacy-note">EXIF &amp; GPS location metadata are automatically stripped during export.</p>
+              </div>
+            </div>
+
+            <!-- Always-Visible Export Dock -->
+            <div class="inspector-export-dock">
+              <div class="field">
+                <label for="export-format">Export Format</label>
+                <select id="export-format">
+                  <option value="auto">Intelligent Auto-Optimize (Smallest WebP/JPG)</option>
+                  <option value="image/png">PNG (Lossless + Transparency)</option>
+                  <option value="image/jpeg">JPG (.jpg Standard Photo)</option>
+                  <option value="image/jpeg:jpeg">JPEG (.jpeg Standard Photo)</option>
+                  <option value="image/webp" selected>WebP (Modern Web)</option>
+                  <option value="image/avif">AVIF (Next-Gen Compression)</option>
+                  <option value="image/gif">GIF (256-Color LZW)</option>
+                  <option value="image/bmp">BMP (Bitmap)</option>
+                  <option value="image/tiff">TIFF (Print / Archive)</option>
+                  <option value="image/x-icon">ICO (Multi-Size Favicon)</option>
+                  <option value="image/x-cur">CUR (Windows Cursor)</option>
+                  <option value="image/x-tga">TGA (Targa)</option>
+                  <option value="image/x-portable-pixmap">PPM (Netpbm P6)</option>
+                  <option value="application/postscript">EPS (PostScript)</option>
+                  <option value="image/svg+xml">SVG (Wrapped Vector Container)</option>
+                  <option value="application/pdf">PDF Document</option>
+                  <option value="application/zip">Favicon &amp; App Icon Pack (.zip)</option>
+                  <option value="text/plain">Base64 Data URI (.txt)</option>
+                  <option value="text/html">Self-Contained HTML (.html)</option>
+                </select>
+              </div>
+              <button type="button" id="export-process-btn" class="btn btn-primary btn-lg btn-full">
+                <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                Export &amp; Download
+              </button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: BATCH & COMPRESS ==================== -->
+      <section id="panel-batch" class="workspace-panel" role="tabpanel" aria-labelledby="tab-batch" hidden>
+        <div class="panel-header-bar">
+          <div>
+            <h2>Batch Image Converter &amp; Compressor</h2>
+            <p>Process dozens of images simultaneously in your browser and download all as a ZIP archive.</p>
+          </div>
+          <div class="panel-header-actions">
+            <input type="file" id="batch-file-input" accept="image/*,.png,.jpg,.jpeg,.webp,.gif,.bmp,.svg,.avif,.ico,.cur,.tiff,.tif,.heic,.heif,.tga,.ppm,.pgm" multiple hidden>
+            <button type="button" id="batch-add-btn" class="btn btn-primary">Add Images</button>
+            <button type="button" id="batch-clear-btn" class="btn btn-ghost" hidden>Clear Queue</button>
+          </div>
+        </div>
+
+        <div id="batch-dropzone" class="dropzone-card dropzone-compact">
+          <div class="dropzone-inner">
+            <p>Drag &amp; drop multiple images here, or click <strong>Add Images</strong> above.</p>
+          </div>
+        </div>
+
+        <div id="batch-controls-grid" class="batch-layout" hidden>
+          <div class="batch-settings card">
+            <h3>Batch Rules</h3>
+            <div class="field">
+              <label for="batch-format">Output Format</label>
+              <select id="batch-format">
+                <option value="keep">Keep Original (where supported)</option>
+                <option value="image/webp" selected>WebP</option>
+                <option value="image/jpeg">JPG (.jpg)</option>
+                <option value="image/jpeg:jpeg">JPEG (.jpeg)</option>
+                <option value="image/png">PNG</option>
+                <option value="image/avif">AVIF</option>
+                <option value="image/gif">GIF</option>
+                <option value="image/bmp">BMP</option>
+                <option value="image/tiff">TIFF</option>
+                <option value="image/x-icon">ICO (Favicon)</option>
+                <option value="image/x-tga">TGA</option>
+                <option value="image/x-portable-pixmap">PPM</option>
+                <option value="application/postscript">EPS</option>
+                <option value="image/svg+xml">SVG</option>
+                <option value="application/pdf">PDF</option>
+              </select>
+            </div>
+            <div class="slider-field">
+              <div class="slider-header">
+                <label for="batch-quality">Quality</label>
+                <output id="batch-quality-val">85%</output>
+              </div>
+              <input type="range" id="batch-quality" min="15" max="100" value="85">
+            </div>
+            <div class="field">
+              <label for="batch-max-width">Max Width / Height (px, optional)</label>
+              <input type="number" id="batch-max-width" min="32" max="12000" placeholder="e.g. 1920">
+            </div>
+            <div class="field">
+              <label for="batch-target-kb">Max Target KB per image (optional)</label>
+              <input type="number" id="batch-target-kb" min="10" max="10000" placeholder="e.g. 300">
+            </div>
+            <div class="field">
+              <label for="batch-filter">Apply Tone Preset</label>
+              <select id="batch-filter">
+                <option value="none">None</option>
+                <option value="vivid">Vivid</option>
+                <option value="bw">Black &amp; White</option>
+                <option value="warm">Warm</option>
+                <option value="vintage">Vintage</option>
+              </select>
+            </div>
+            <button type="button" id="batch-run-btn" class="btn btn-primary btn-full">Convert All Images</button>
+            <button type="button" id="batch-zip-btn" class="btn btn-secondary btn-full" hidden>Download All as ZIP</button>
+          </div>
+
+          <div class="batch-queue-wrap">
+            <div id="batch-summary" class="batch-summary"></div>
+            <ul id="batch-list" class="batch-list"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: COLLAGE MAKER ==================== -->
+      <section id="panel-collage" class="workspace-panel" role="tabpanel" aria-labelledby="tab-collage" hidden>
+        <div class="panel-header-bar">
+          <div>
+            <h2>Image Collage Maker</h2>
+            <p>Combine up to 12 photos into responsive grids, strips, or social story layouts.</p>
+          </div>
+          <div class="panel-header-actions">
+            <input type="file" id="collage-file-input" accept="image/*,.png,.jpg,.jpeg,.webp,.gif,.bmp,.svg,.avif" multiple hidden>
+            <button type="button" id="collage-add-btn" class="btn btn-primary">Add Photos</button>
+            <button type="button" id="collage-shuffle-btn" class="btn btn-secondary" hidden>Shuffle</button>
+            <button type="button" id="collage-clear-btn" class="btn btn-ghost" hidden>Clear</button>
+          </div>
+        </div>
+
+        <div class="collage-layout">
+          <div class="collage-stage-wrap card">
+            <div id="collage-empty" class="empty-placeholder">
+              <p>Add 2 or more images to generate a live collage.</p>
+              <button type="button" id="collage-empty-add-btn" class="btn btn-primary">Select Photos</button>
+            </div>
+            <canvas id="collage-canvas" hidden aria-label="Live collage preview"></canvas>
+            <div id="collage-cell-strip" class="collage-cell-strip" hidden></div>
+          </div>
+
+          <aside class="collage-controls card" aria-label="Collage settings">
+            <h3>Layout &amp; Frame</h3>
+            <div class="field">
+              <label for="collage-template">Grid Template</label>
+              <select id="collage-template">
+                <option value="auto">Smart Auto Grid</option>
+                <option value="2-cols">2 Columns</option>
+                <option value="3-cols">3 Columns</option>
+                <option value="2-rows">2 Rows</option>
+                <option value="2x2">2 × 2 Classic</option>
+                <option value="3x2">3 × 2 Gallery</option>
+                <option value="3x3">3 × 3 Mosaic</option>
+                <option value="hero-left">Feature Left + Stack</option>
+                <option value="hero-top">Feature Top + Row</option>
+                <option value="strip-h">Horizontal Strip</option>
+                <option value="strip-v">Vertical Strip</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="collage-aspect">Canvas Aspect Ratio</label>
+              <select id="collage-aspect">
+                <option value="1:1">1:1 Square (1800×1800)</option>
+                <option value="4:5">4:5 Portrait (1600×2000)</option>
+                <option value="16:9">16:9 Widescreen (1920×1080)</option>
+                <option value="9:16">9:16 Story (1080×1920)</option>
+                <option value="3:2">3:2 Photo Print (1800×1200)</option>
+              </select>
+            </div>
+
+            <div class="slider-field">
+              <div class="slider-header"><label for="collage-gap">Inner Spacing</label><output id="collage-gap-val">16px</output></div>
+              <input type="range" id="collage-gap" min="0" max="80" value="16">
+            </div>
+
+            <div class="slider-field">
+              <div class="slider-header"><label for="collage-padding">Outer Border</label><output id="collage-padding-val">24px</output></div>
+              <input type="range" id="collage-padding" min="0" max="100" value="24">
+            </div>
+
+            <div class="slider-field">
+              <div class="slider-header"><label for="collage-radius">Corner Radius</label><output id="collage-radius-val">16px</output></div>
+              <input type="range" id="collage-radius" min="0" max="60" value="16">
+            </div>
+
+            <div class="two-col-inputs">
+              <div class="field">
+                <label for="collage-bg">Canvas Color</label>
+                <input type="color" id="collage-bg" value="#ffffff">
+              </div>
+              <div class="field">
+                <label for="collage-fit">Image Fit</label>
+                <select id="collage-fit">
+                  <option value="cover" selected>Fill Cell (Cover)</option>
+                  <option value="contain">Fit Whole (Contain)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="collage-export-format">Export Format</label>
+              <select id="collage-export-format">
+                <option value="image/png">PNG</option>
+                <option value="image/jpeg">JPG (.jpg)</option>
+                <option value="image/jpeg:jpeg">JPEG (.jpeg)</option>
+                <option value="image/webp">WebP</option>
+                <option value="image/gif">GIF</option>
+                <option value="image/bmp">BMP</option>
+                <option value="image/tiff">TIFF</option>
+                <option value="application/pdf">PDF</option>
+              </select>
+            </div>
+
+            <button type="button" id="collage-download-btn" class="btn btn-primary btn-full" disabled>Download Collage</button>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: PDF MERGE & SPLIT ==================== -->
+      <section id="panel-pdf" class="workspace-panel" role="tabpanel" aria-labelledby="tab-pdf" hidden>
+        <div class="panel-header-bar">
+          <div>
+            <h2>PDF Merge, Split &amp; Converter</h2>
+            <p>Merge multiple PDFs &amp; images, extract or split pages, rotate pages, or export PDF pages as images.</p>
+          </div>
+          <div class="subtabs pdf-mode-tabs" role="tablist" aria-label="PDF operations">
+            <button type="button" role="tab" class="subtab-btn" data-pdfmode="merge" aria-selected="true">Merge PDFs</button>
+            <button type="button" role="tab" class="subtab-btn" data-pdfmode="split" aria-selected="false">Split / Extract</button>
+            <button type="button" role="tab" class="subtab-btn" data-pdfmode="img2pdf" aria-selected="false">Images → PDF</button>
+            <button type="button" role="tab" class="subtab-btn" data-pdfmode="pdf2img" aria-selected="false">PDF → Images</button>
+          </div>
+        </div>
+
+        <!-- Mode A: Merge PDFs -->
+        <div id="pdf-mode-merge" class="pdf-subpanel card">
+          <div class="pdf-toolbar">
+            <input type="file" id="pdf-merge-input" accept="application/pdf,.pdf,image/png,image/jpeg,image/webp" multiple hidden>
+            <button type="button" id="pdf-merge-add-btn" class="btn btn-primary">Add PDFs or Images</button>
+            <button type="button" id="pdf-merge-clear-btn" class="btn btn-ghost" hidden>Clear List</button>
+            <button type="button" id="pdf-merge-run-btn" class="btn btn-secondary push-end" disabled>Merge &amp; Download PDF</button>
+          </div>
+          <p class="helper-text">Reorder files with the arrow buttons. You can mix PDFs with PNG/JPEG/WebP images into one unified PDF.</p>
+          <ul id="pdf-merge-list" class="pdf-file-list"></ul>
+          <div id="pdf-merge-empty" class="empty-placeholder compact">
+            <p>Select 2 or more PDFs (or images) to combine them into a single document.</p>
+          </div>
+        </div>
+
+        <!-- Mode B: Split / Extract PDF -->
+        <div id="pdf-mode-split" class="pdf-subpanel card" hidden>
+          <div class="pdf-toolbar">
+            <input type="file" id="pdf-split-input" accept="application/pdf,.pdf" hidden>
+            <button type="button" id="pdf-split-add-btn" class="btn btn-primary">Select PDF to Split</button>
+            <span id="pdf-split-filename" class="meta-chip" hidden></span>
+            <button type="button" id="pdf-split-clear-btn" class="btn btn-ghost" hidden>Clear PDF</button>
+          </div>
+
+          <div id="pdf-split-controls" class="split-controls" hidden>
+            <div class="split-options-bar">
+              <div class="field">
+                <label for="pdf-split-action">Split Action</label>
+                <select id="pdf-split-action">
+                  <option value="extract-one">Extract selected pages → 1 PDF</option>
+                  <option value="split-each">Split selected pages → Individual PDFs (ZIP)</option>
+                  <option value="split-every">Split every N pages → Multiple PDFs (ZIP)</option>
+                  <option value="remove-selected">Remove selected pages → Keep rest</option>
+                </select>
+              </div>
+              <div class="field" id="pdf-range-field">
+                <label for="pdf-page-range">Page Range (e.g. 1-3, 5)</label>
+                <input type="text" id="pdf-page-range" placeholder="Click pages below or type 1-3, 5">
+              </div>
+              <div class="field" id="pdf-every-n-field" hidden>
+                <label for="pdf-every-n">Pages per Chunk</label>
+                <input type="number" id="pdf-every-n" min="1" max="500" value="1">
+              </div>
+              <div class="split-action-btns">
+                <button type="button" id="pdf-select-all-btn" class="btn btn-ghost btn-sm">Select All</button>
+                <button type="button" id="pdf-select-none-btn" class="btn btn-ghost btn-sm">Clear Selection</button>
+                <button type="button" id="pdf-split-run-btn" class="btn btn-primary">Process PDF</button>
+              </div>
+            </div>
+            <div id="pdf-pages-grid" class="pdf-pages-grid"></div>
+          </div>
+        </div>
+
+        <!-- Mode C: Images to PDF -->
+        <div id="pdf-mode-img2pdf" class="pdf-subpanel card" hidden>
+          <div class="pdf-toolbar">
+            <input type="file" id="img2pdf-input" accept="image/*,.png,.jpg,.jpeg,.webp,.gif,.bmp,.svg" multiple hidden>
+            <button type="button" id="img2pdf-add-btn" class="btn btn-primary">Add Images</button>
+            <div class="field inline-field">
+              <label for="img2pdf-pagesize">Page Size</label>
+              <select id="img2pdf-pagesize">
+                <option value="a4">A4</option>
+                <option value="letter">US Letter</option>
+                <option value="fit">Fit to Image</option>
+              </select>
+            </div>
+            <div class="field inline-field">
+              <label for="img2pdf-margin">Margin</label>
+              <select id="img2pdf-margin">
+                <option value="0">None</option>
+                <option value="24" selected>Normal</option>
+                <option value="48">Wide</option>
+              </select>
+            </div>
+            <button type="button" id="img2pdf-run-btn" class="btn btn-secondary push-end" disabled>Create PDF</button>
+          </div>
+          <ul id="img2pdf-list" class="pdf-file-list"></ul>
+          <div id="img2pdf-empty" class="empty-placeholder compact">
+            <p>Add images in any format to compile them into a multi-page PDF.</p>
+          </div>
+        </div>
+
+        <!-- Mode D: PDF to Images -->
+        <div id="pdf-mode-pdf2img" class="pdf-subpanel card" hidden>
+          <div class="pdf-toolbar">
+            <input type="file" id="pdf2img-input" accept="application/pdf,.pdf" hidden>
+            <button type="button" id="pdf2img-add-btn" class="btn btn-primary">Select PDF</button>
+            <div class="field inline-field">
+              <label for="pdf2img-format">Image Format</label>
+              <select id="pdf2img-format">
+                <option value="image/png">PNG</option>
+                <option value="image/jpeg">JPG / JPEG</option>
+                <option value="image/webp">WebP</option>
+              </select>
+            </div>
+            <div class="field inline-field">
+              <label for="pdf2img-scale">Resolution</label>
+              <select id="pdf2img-scale">
+                <option value="1.5">Standard (1.5×)</option>
+                <option value="2" selected>High (2×)</option>
+                <option value="3">Print (3×)</option>
+              </select>
+            </div>
+            <button type="button" id="pdf2img-zip-btn" class="btn btn-secondary push-end" hidden>Download All as ZIP</button>
+          </div>
+          <div id="pdf2img-grid" class="pdf-pages-grid"></div>
+          <div id="pdf2img-empty" class="empty-placeholder compact">
+            <p>Convert every page of a PDF into downloadable PNG, JPEG, or WebP images.</p>
+          </div>
+        </div>
+      </section>
+      <!-- ==================== TAB 5: ALL FILE CONVERTER ==================== -->
+      <section id="panel-converter" class="workspace-panel" role="tabpanel" aria-labelledby="tab-converter" hidden>
+        <div class="panel-header-bar">
+          <div>
+            <h2>Universal All-File Converter</h2>
+            <p>Convert between PNG, JPG, WebP, AVIF, GIF, BMP, TIFF, HEIC, TGA, PPM, ICO, CUR, EPS, SVG, PDF, Favicon ZIP Packs, Base64, JSON, CSV, Markdown &amp; HTML.</p>
+          </div>
+        </div>
+
+        <div id="conv-dropzone" class="dropzone-card">
+          <input type="file" id="conv-file-input" accept="image/*,.png,.jpg,.jpeg,.webp,.avif,.gif,.bmp,.svg,.ico,.cur,.tiff,.tif,.heic,.heif,.tga,.ppm,.pgm,.pdf,.docx,.txt,.md,.json,.csv,.html,.htm,.b64" hidden>
+          <div class="dropzone-inner">
+            <div class="dropzone-icon" aria-hidden="true">
+              <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg>
+            </div>
+            <h3>Drop any image, Word (.docx), PDF, JSON, CSV, Markdown, or Text file</h3>
+            <p class="dropzone-desc">Supports Word ↔ PDF ↔ Text/Markdown, all 17 image formats, Favicon packs, and JSON ↔ CSV locally in RAM.</p>
+            <div class="dropzone-actions">
+              <button type="button" id="conv-browse-btn" class="btn btn-primary btn-lg">Choose Any File</button>
+              <button type="button" id="conv-write-btn" class="btn btn-secondary btn-lg">Text → Word / PDF</button>
+              <button type="button" id="conv-base64-btn" class="btn btn-secondary btn-lg">Base64 → Image</button>
+            </div>
+            <div class="format-pills">
+              <span>DOCX ↔ PDF</span><span>PDF → DOCX</span><span>TXT/MD → DOCX</span><span>HEIC</span><span>TIFF</span><span>GIF</span><span>ICO/CUR</span><span>JSON ↔ CSV</span><span>Favicon ZIP</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="conv-workspace" class="conv-grid" hidden>
+          <div class="card conv-preview-card">
+            <div class="conv-preview-head">
+              <div>
+                <h3 id="conv-file-title">File</h3>
+                <p id="conv-file-meta" class="helper-text"></p>
+              </div>
+              <button type="button" id="conv-clear-btn" class="btn btn-ghost btn-sm">Change File</button>
+            </div>
+            <div class="conv-stage">
+              <canvas id="conv-preview-canvas" hidden aria-label="Source image preview"></canvas>
+              <pre id="conv-text-preview" class="conv-text-preview" hidden></pre>
+            </div>
+          </div>
+
+          <div class="card conv-options-card">
+            <h3>Target Format</h3>
+            <div class="field">
+              <label for="conv-target-select">Convert To</label>
+              <select id="conv-target-select"></select>
+            </div>
+            <div id="conv-quality-wrap" class="slider-field" hidden>
+              <div class="slider-header">
+                <label for="conv-quality-range">Quality</label>
+                <output id="conv-quality-val">90%</output>
+              </div>
+              <input type="range" id="conv-quality-range" min="15" max="100" value="90">
+            </div>
+            <div class="btn-row">
+              <button type="button" id="conv-run-btn" class="btn btn-primary btn-full">Convert &amp; Download</button>
+              <button type="button" id="conv-copy-b64-btn" class="btn btn-secondary btn-sm btn-full" hidden>Copy Base64 Data URL</button>
+            </div>
+
+            <div id="conv-result-box" class="result-banner" hidden>
+              <div class="result-info">
+                <strong>Ready!</strong>
+                <p id="conv-result-info"></p>
+              </div>
+              <button type="button" id="conv-download-btn" class="btn btn-primary btn-sm">Download</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 6: PASSPORT PHOTO STUDIO ==================== -->
+      <section id="panel-passport" class="workspace-panel" role="tabpanel" aria-labelledby="tab-passport" hidden>
+        <div class="panel-header-bar">
+          <div>
+            <h2>Passport &amp; ID Photo Studio</h2>
+            <p>Create compliant passport, visa, PAN &amp; exam photos with alignment guides, studio backgrounds, print sheets &amp; smart KB compression.</p>
+          </div>
+        </div>
+
+        <div id="pass-dropzone" class="dropzone-card">
+          <input type="file" id="pass-file-input" accept="image/*,.png,.jpg,.jpeg,.webp,.avif,.bmp,.heic,.heif,.tiff,.tif" hidden>
+          <div class="dropzone-inner">
+            <div class="dropzone-icon" aria-hidden="true">
+              <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M7 21v-2a4 4 0 0 1 4-4h2a4 4 0 0 1 4 4v2"/></svg>
+            </div>
+            <h3>Upload a portrait photo to create a passport or ID photo</h3>
+            <p class="dropzone-desc">Drag to align inside the face guide, remove &amp; swap background colors, generate a 4×6 or A4 print sheet, and compress to exact KB rules.</p>
+            <div class="dropzone-actions">
+              <button type="button" id="pass-browse-btn" class="btn btn-primary btn-lg">Select Portrait Photo</button>
+            </div>
+            <div class="format-pills">
+              <span>US 2×2 in</span><span>India / UK / EU 35×45 mm</span><span>Canada 50×70 mm</span><span>Print Sheets</span><span>Under 20/50 KB</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="pass-workspace" class="studio-grid" hidden>
+          <div class="stage-column">
+            <div class="stage-toolbar">
+              <div class="toolbar-group">
+                <span class="meta-chip" id="pass-dims-chip">413 × 531 px (300 DPI)</span>
+                <label class="toggle-inline" for="pass-show-guides">
+                  <input type="checkbox" id="pass-show-guides" checked>
+                  <span>Face Guide</span>
+                </label>
+              </div>
+              <div class="toolbar-group">
+                <button type="button" id="pass-flip-btn" class="btn btn-ghost btn-sm">⇄ Flip</button>
+                <button type="button" id="pass-center-btn" class="btn btn-ghost btn-sm">Center</button>
+                <button type="button" id="pass-change-btn" class="btn btn-secondary btn-sm">New Photo</button>
+                <button type="button" id="pass-toolbar-export-btn" class="btn btn-primary btn-sm">Export</button>
+              </div>
+            </div>
+
+            <div class="canvas-stage">
+              <div class="pass-stage-box">
+                <canvas id="pass-canvas" aria-label="Passport photo preview"></canvas>
+                <svg id="pass-guide-overlay" class="pass-guide-overlay" viewBox="0 0 100 120" preserveAspectRatio="none" aria-hidden="true">
+                  <line x1="0" y1="12" x2="100" y2="12" stroke="rgba(37,99,235,0.75)" stroke-width="0.6" stroke-dasharray="2 2"/>
+                  <ellipse cx="50" cy="48" rx="26" ry="34" fill="none" stroke="rgba(37,99,235,0.85)" stroke-width="0.8" stroke-dasharray="3 2"/>
+                  <line x1="0" y1="44" x2="100" y2="44" stroke="rgba(16,185,129,0.7)" stroke-width="0.5" stroke-dasharray="2 2"/>
+                  <line x1="50" y1="0" x2="50" y2="120" stroke="rgba(255,255,255,0.45)" stroke-width="0.4" stroke-dasharray="2 3"/>
+                </svg>
+              </div>
+            </div>
+
+            <p class="helper-text">Tip: Drag directly on the portrait to center your face inside the oval guide (guides are not included in the downloaded photo).</p>
+
+            <div id="pass-result-banner" class="result-banner" hidden>
+              <div class="result-info">
+                <strong>Passport Photo Ready</strong>
+                <p id="pass-result-stats"></p>
+              </div>
+              <button type="button" id="pass-download-btn" class="btn btn-primary">Download</button>
+            </div>
+          </div>
+
+          <aside class="inspector-column" aria-label="Passport photo controls">
+            <div class="control-section">
+              <h3>Country / Document Size</h3>
+              <div class="field">
+                <label for="pass-preset">Standard Preset (300 DPI)</label>
+                <select id="pass-preset">
+                  <option value="in-35x45" selected>India / UK / EU / Schengen (35×45 mm)</option>
+                  <option value="us-2x2">US Passport / Visa (2×2 in · 600×600)</option>
+                  <option value="ca-50x70">Canada Passport (50×70 mm)</option>
+                  <option value="cn-33x48">China / Japan Visa (33×48 mm)</option>
+                  <option value="square-400">ID Card / Profile (400×400 px)</option>
+                  <option value="custom">Custom Dimensions (px)</option>
+                </select>
+              </div>
+              <div id="pass-custom-row" class="two-col-inputs" hidden>
+                <div class="field"><label for="pass-custom-w">Width (px)</label><input type="number" id="pass-custom-w" min="100" max="3000" value="413"></div>
+                <div class="field"><label for="pass-custom-h">Height (px)</label><input type="number" id="pass-custom-h" min="100" max="3000" value="531"></div>
+              </div>
+              <div class="slider-field">
+                <div class="slider-header"><label for="pass-zoom">Zoom</label><output id="pass-zoom-val">100%</output></div>
+                <input type="range" id="pass-zoom" min="50" max="260" value="100">
+              </div>
+              <div class="slider-field">
+                <div class="slider-header"><label for="pass-tilt">Straighten</label><output id="pass-tilt-val">0°</output></div>
+                <input type="range" id="pass-tilt" min="-15" max="15" step="0.5" value="0">
+              </div>
+            </div>
+
+            <div class="control-section">
+              <h3>Background Cutout &amp; Color</h3>
+              <div class="two-col-inputs">
+                <div class="field"><label for="pass-bg-tol">Edge Tolerance</label><input type="number" id="pass-bg-tol" min="8" max="120" value="34"></div>
+                <div class="field"><label for="pass-bg-color">Custom Color</label><input type="color" id="pass-bg-color" value="#ffffff"></div>
+              </div>
+              <div class="btn-row">
+                <button type="button" id="pass-edge-cutout-btn" class="btn btn-primary btn-sm">Smart Edge Cutout</button>
+                <button type="button" id="pass-ai-cutout-btn" class="btn btn-secondary btn-sm">AI Cutout</button>
+                <button type="button" id="pass-reset-cutout-btn" class="btn btn-ghost btn-sm">Reset</button>
+              </div>
+              <div class="swatch-grid" id="pass-bg-swatches" aria-label="Passport background colors">
+                <button type="button" class="swatch-btn active" data-color="#ffffff" style="--sw:#ffffff" title="Pure White"></button>
+                <button type="button" class="swatch-btn" data-color="#f1f5f9" style="--sw:#f1f5f9" title="Off-White Gray"></button>
+                <button type="button" class="swatch-btn" data-color="#dbeafe" style="--sw:#dbeafe" title="Sky Blue"></button>
+                <button type="button" class="swatch-btn" data-color="#3b82f6" style="--sw:#3b82f6" title="Passport Blue"></button>
+                <button type="button" class="swatch-btn" data-color="#1d4ed8" style="--sw:#1d4ed8" title="Royal Blue"></button>
+                <button type="button" class="swatch-btn" data-color="#dc2626" style="--sw:#dc2626" title="ID Red"></button>
+              </div>
+            </div>
+
+            <div class="control-section">
+              <h3>Portrait Filters &amp; Retouch</h3>
+              <div class="chip-group" id="pass-filter-group">
+                <button type="button" class="chip-btn active" data-pfilter="natural">Natural</button>
+                <button type="button" class="chip-btn" data-pfilter="bright">Studio Bright</button>
+                <button type="button" class="chip-btn" data-pfilter="warm">Warm Skin</button>
+                <button type="button" class="chip-btn" data-pfilter="crisp">Crisp</button>
+                <button type="button" class="chip-btn" data-pfilter="glow">Soft Glow</button>
+                <button type="button" class="chip-btn" data-pfilter="bw">B&amp;W</button>
+              </div>
+              <div class="slider-field">
+                <div class="slider-header"><label for="pass-bright">Brightness</label><output id="pass-bright-val">100%</output></div>
+                <input type="range" id="pass-bright" min="60" max="150" value="100">
+              </div>
+              <div class="slider-field">
+                <div class="slider-header"><label for="pass-contrast">Contrast</label><output id="pass-contrast-val">100%</output></div>
+                <input type="range" id="pass-contrast" min="60" max="150" value="100">
+              </div>
+              <div class="slider-field">
+                <div class="slider-header"><label for="pass-sat">Color Vibrance</label><output id="pass-sat-val">100%</output></div>
+                <input type="range" id="pass-sat" min="0" max="160" value="100">
+              </div>
+              <div class="slider-field">
+                <div class="slider-header"><label for="pass-soften">Skin Soften</label><output id="pass-soften-val">0px</output></div>
+                <input type="range" id="pass-soften" min="0" max="2" step="0.2" value="0">
+              </div>
+            </div>
+
+            <div class="control-section">
+              <h3>Print Sheet &amp; Portal Compression</h3>
+              <div class="two-col-inputs">
+                <div class="field">
+                  <label for="pass-sheet-mode">Output Layout</label>
+                  <select id="pass-sheet-mode">
+                    <option value="single" selected>Single Photo</option>
+                    <option value="4x6">4×6" Print Sheet</option>
+                    <option value="5x7">5×7" Print Sheet</option>
+                    <option value="a4">A4 Print Sheet</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="pass-export-format">Format</label>
+                  <select id="pass-export-format">
+                    <option value="image/jpeg" selected>JPG (.jpg)</option>
+                    <option value="image/jpeg:jpeg">JPEG (.jpeg)</option>
+                    <option value="image/png">PNG</option>
+                    <option value="image/webp">WebP</option>
+                    <option value="application/pdf">Print PDF</option>
+                  </select>
+                </div>
+              </div>
+              <label class="toggle-inline" for="pass-cut-lines">
+                <input type="checkbox" id="pass-cut-lines" checked>
+                <span>Show cut borders on print sheet</span>
+              </label>
+              <div class="field">
+                <label for="pass-target-preset">Intelligent Size Limit</label>
+                <select id="pass-target-preset">
+                  <option value="none" selected>Max Sharpness (No KB Cap)</option>
+                  <option value="20">Govt / Exam Portal (Under 20 KB)</option>
+                  <option value="50">Visa / SSC Upload (Under 50 KB)</option>
+                  <option value="100">Standard Form (Under 100 KB)</option>
+                  <option value="200">High-Res Portal (Under 200 KB)</option>
+                  <option value="custom">Custom KB Limit</option>
+                </select>
+              </div>
+              <div id="pass-custom-kb-wrap" class="field" hidden>
+                <label for="pass-custom-kb">Max Size (KB)</label>
+                <input type="number" id="pass-custom-kb" min="5" max="5000" value="40">
+              </div>
+              <button type="button" id="pass-export-btn" class="btn btn-primary btn-lg btn-full">Export &amp; Download</button>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>PixelVault Studio · 100% Static Client-Side App · All images &amp; PDFs stay in temporary browser memory and are automatically purged when your session ends.</p>
+    </footer>
+  </div>
+
+  <!-- Privacy & Session Memory Dialog -->
+  <dialog id="privacy-dialog" closedby="any" aria-labelledby="privacy-dialog-title">
+    <div class="dialog-head">
+      <h1 id="privacy-dialog-title">Zero-Server Storage &amp; Session Memory</h1>
+      <button type="button" class="icon-btn" command="close" commandfor="privacy-dialog" data-close-dialog="privacy-dialog" aria-label="Close dialog">✕</button>
+    </div>
+    <div class="dialog-body">
+      <ul class="privacy-list">
+        <li><strong>No Backend / No Uploads:</strong> This is a pure static web app. Every image edit, compression, collage, and PDF merge/split runs inside your browser using Canvas, WebAssembly, and JavaScript.</li>
+        <li><strong>Zero Disk Persistence:</strong> Uploaded files are never written to cookies, localStorage, IndexedDB, or any remote server.</li>
+        <li><strong>Automatic Session Cleanup:</strong> Temporary object URLs (<code id="tracked-urls-count">0</code> active) and canvas buffers are revoked when replaced, on reset, after download (when enabled), and automatically on tab close/navigation.</li>
+      </ul>
+    </div>
+    <div class="dialog-foot">
+      <button type="button" id="dialog-wipe-btn" class="btn btn-danger-solid">Wipe Session Memory Now</button>
+      <button type="button" class="btn btn-secondary" data-close-dialog="privacy-dialog">Close</button>
+    </div>
+  </dialog>
+
+  <!-- Toast Live Region -->
+  <div id="toast-region" class="toast-stack" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- PDF Libraries (Static HTTPS CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js" defer></script>
+  <script type="module" src="js/app.js"></script>
+  <script>
+    if (window.location.protocol === 'file:') {
+      window.addEventListener('DOMContentLoaded', () => {
+        const note = document.createElement('div');
+        note.setAttribute('role', 'alert');
+        note.style.cssText = 'position:fixed;inset:auto 16px 16px 16px;z-index:2000;padding:14px 18px;border-radius:12px;background:#991b1b;color:#fff;font-family:system-ui,sans-serif;font-size:14px;box-shadow:0 12px 30px rgba(0,0,0,.35)';
+        note.innerHTML = '<strong>Local Web Server Required:</strong> Browsers block JavaScript modules over <code>file://</code>. Open this folder with VS Code Live Server, <code>npx serve</code>, or <code>python -m http.server</code>.';
+        document.body.appendChild(note);
+      });
+    }
+  </script>
+</body>
+</html>
